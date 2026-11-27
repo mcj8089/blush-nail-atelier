@@ -1,0 +1,4680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Blush Nail Atelier — Shape, Polish &amp; Adorn 50 Signature Sets</title>
+  <meta name="description" content="Blush Nail Atelier is a free browser nail art makeover game. File, polish and jewel your way through 50 signature sets in a rose-gold atelier. Play instantly on pipygames.com." />
+  <meta name="keywords" content="nail art game, nail salon, makeover game, dress up, beauty salon, blush nail atelier, free browser game, pipygames" />
+  <meta name="theme-color" content="#f6d9e4" />
+  <meta name="author" content="Pipy Games" />
+
+  <!-- Open Graph / 社媒分享预览（绝对 URL，保证爬抓取正常） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pipy Games" />
+  <meta property="og:title" content="Blush Nail Atelier — Shape, Polish &amp; Adorn" />
+  <meta property="og:description" content="File, polish and jewel 50 signature sets in a rose-gold nail atelier. Free in your browser." />
+  <meta property="og:image" content="https://pipygames.com/games/blush-nail-atelier/assets/images/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Blush Nail Atelier — a luxury pink nail art makeover game" />
+  <meta property="og:url" content="https://pipygames.com/games/blush-nail-atelier" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blush Nail Atelier — Shape, Polish &amp; Adorn" />
+  <meta name="twitter:description" content="File, polish and jewel 50 signature sets in a rose-gold nail atelier. Play free in your browser." />
+  <meta name="twitter:image" content="https://pipygames.com/games/blush-nail-atelier/assets/images/og-cover.png" />
+
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/logo.png" />
+  <style data-inlined="styles.css">
+/* ============================================================
+   BLUSH NAIL ATELIER · 统一视觉样式
+   材质语言：珐琅 / 玫瑰金 / 贝母珠光 / 绗缝绸缎 / 玻璃糖
+   画面：固定横屏 16:9，绝不出现 9:16 竖屏布局
+   --u = 画面宽度的 1%，所有尺寸随窗口等比缩放
+   ============================================================ */
+:root {
+  --blush: #f6d9e4;
+  --rose: #e7a8c4;
+  --deep: #b8608c;
+  --mauve: #7b4a6b;
+  --ink: #4a2c40;
+  --gold: #d9a37a;
+  --gold-lt: #f4dcb6;
+  --pearl: #fff8f4;
+  --lilac: #cdb4e8;
+  --jade: #63c68f;
+  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  background:
+    radial-gradient(ellipse at 50% 30%, #6b4359 0%, #3a2434 55%, #211522 100%);
+  font-family: var(--sans);
+  color: var(--ink);
+  user-select: none;
+  touch-action: none;
+}
+#app-root { position: fixed; inset: 0; display: grid; place-items: center; }
+button, input { font-family: inherit; }
+button { -webkit-appearance: none; }
+
+#app {
+  --u: min(1vw, 1.77778vh);
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  overflow: hidden;
+  border-radius: calc(var(--u) * 1.2);
+  box-shadow:
+    0 0 0 calc(var(--u) * .3) rgba(244, 220, 182, .32),
+    0 0 0 calc(var(--u) * .7) rgba(74, 44, 64, .55),
+    0 calc(var(--u) * 3) calc(var(--u) * 8) rgba(20, 10, 20, .72);
+  isolation: isolate;
+}
+
+/* ---------------------------- 背景 ---------------------------- */
+#backdrop {
+  position: absolute; inset: -2%;
+  background-size: cover; background-position: center;
+  filter: saturate(1.06) contrast(1.03);
+  transition: background-image .6s ease;
+}
+#backdrop-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 248, 244, .18), transparent 62%),
+    radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(74, 44, 64, .3) 100%),
+    repeating-linear-gradient(48deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(-48deg, rgba(123, 74, 107, .028) 0 2px, transparent 2px 11px);
+  mix-blend-mode: soft-light;
+}
+
+/* ---------------------------- 舞台 ---------------------------- */
+#stage-wrap, #stage { position: absolute; inset: 0; }
+#stage-art-layer, #polish-canvas, #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage-art-layer svg { width: 100%; height: 100%; display: block; }
+#polish-canvas { pointer-events: none; }
+#fx-canvas { pointer-events: none; }
+.placed-jewel { filter: drop-shadow(0 3px 5px rgba(74, 44, 64, .38)); }
+
+#stage-hint {
+  position: absolute; left: 50%; bottom: calc(var(--u) * 12.5);
+  transform: translateX(-50%);
+  text-align: center; pointer-events: none; width: 76%; z-index: 16;
+  isolation: isolate;
+}
+/* 柔和的深色丝绒光晕：让白字在浅色花瓣背景上依旧清晰，不是纯色块 */
+#stage-hint::before {
+  content: ""; position: absolute; left: 50%; top: -8%;
+  transform: translateX(-50%);
+  width: min(100%, calc(var(--u) * 54)); height: calc(var(--u) * 8.5);
+  border-radius: 999px; z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(74, 44, 64, .5) 0%, rgba(123, 74, 107, .36) 52%, rgba(123, 74, 107, 0) 100%);
+  filter: blur(calc(var(--u) * .7));
+}
+.hint-main {
+  font: 700 calc(var(--u) * 2.35)/1.2 var(--serif);
+  letter-spacing: calc(var(--u) * .22);
+  color: var(--pearl);
+  -webkit-text-stroke: calc(var(--u) * .06) rgba(123, 74, 107, .55);
+  text-shadow:
+    0 0 calc(var(--u) * 1) rgba(255, 255, 255, .95),
+    calc(var(--u) * .12) calc(var(--u) * .16) 0 rgba(123, 74, 107, .85),
+    calc(var(--u) * -.12) calc(var(--u) * -.16) 0 rgba(123, 74, 107, .85),
+    0 calc(var(--u) * .4) calc(var(--u) * 1.6) rgba(74, 44, 64, .75);
+  animation: hintPulse 2.6s ease-in-out infinite;
+}
+.hint-sub {
+  margin-top: calc(var(--u) * .7);
+  font: 500 calc(var(--u) * 1.15)/1.4 var(--sans);
+  letter-spacing: calc(var(--u) * .05);
+  color: #fff6f2;
+  text-shadow: 0 calc(var(--u) * .16) calc(var(--u) * .5) rgba(74, 44, 64, .9);
+}
+
+/* ------------------------ 通用材质 ------------------------ */
+.glass-panel {
+  position: relative;
+  background:
+    radial-gradient(130% 90% at 18% 0%, rgba(255, 255, 255, .72), transparent 58%),
+    linear-gradient(148deg, rgba(255, 250, 246, .96), rgba(249, 225, 236, .94) 46%, rgba(226, 190, 212, .95));
+  border: calc(var(--u) * .18) solid rgba(217, 163, 122, .9);
+  border-radius: calc(var(--u) * 2.2);
+  box-shadow:
+    inset 0 calc(var(--u) * .2) 0 rgba(255, 255, 255, .92),
+    inset 0 calc(var(--u) * -.4) calc(var(--u) * 1.5) rgba(123, 74, 107, .2),
+    0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(74, 44, 64, .42),
+    0 0 0 calc(var(--u) * .5) rgba(255, 248, 244, .4),
+    0 0 0 calc(var(--u) * .72) rgba(217, 163, 122, .38);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+.glass-panel::after {
+  content: ""; position: absolute; inset: calc(var(--u) * .6);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: calc(var(--u) * 1.7);
+  pointer-events: none;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: calc(var(--u) * .8);
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6);
+  border-radius: 999px;
+  border: calc(var(--u) * .16) solid rgba(244, 220, 182, .95);
+  font: 700 calc(var(--u) * 1.35)/1.2 var(--serif);
+  letter-spacing: calc(var(--u) * .1);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  color: var(--pearl);
+  text-shadow: 0 1px 2px rgba(74, 44, 64, .7);
+  background: linear-gradient(158deg, #efa9c8 0%, #c76a95 45%, #8c3c56 100%);
+  box-shadow:
+    inset 0 calc(var(--u) * .18) calc(var(--u) * .2) rgba(255, 255, 255, .65),
+    inset 0 calc(var(--u) * -.5) calc(var(--u) * 1.2) rgba(74, 44, 64, .4),
+    0 calc(var(--u) * .8) calc(var(--u) * 2) rgba(74, 44, 64, .4),
+    0 0 0 calc(var(--u) * .34) rgba(255, 248, 244, .45);
+}
+.btn svg { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); filter: drop-shadow(0 1px 1px rgba(74, 44, 64, .5)); }
+.btn:hover { transform: translateY(calc(var(--u) * -.22)) scale(1.025); filter: brightness(1.08); }
+.btn:active { transform: translateY(calc(var(--u) * .12)) scale(.985); }
+.btn-ghost {
+  color: var(--mauve); text-shadow: none;
+  background: linear-gradient(158deg, rgba(255, 252, 248, .98), rgba(240, 214, 228, .96) 60%, rgba(220, 184, 206, .96));
+}
+.btn-sm { padding: calc(var(--u) * .75) calc(var(--u) * 1.7); font-size: calc(var(--u) * 1.05); }
+.btn-sm svg { width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); }
+
+.round-btn {
+  width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2);
+  display: grid; place-items: center;
+  border-radius: 50%; cursor: pointer;
+  border: calc(var(--u) * .16) solid rgba(244, 220, 182, .95);
+  background: radial-gradient(circle at 32% 26%, #fffaf5, #f4dce7 55%, #d7aec6);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .9),
+    inset 0 -3px 7px rgba(123, 74, 107, .28),
+    0 3px 8px rgba(74, 44, 64, .36),
+    0 0 0 calc(var(--u) * .22) rgba(255, 248, 244, .5);
+  transition: transform .18s ease, filter .18s ease;
+}
+.round-btn svg { width: 62%; height: 62%; }
+.round-btn:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.06); }
+.round-btn.is-on { box-shadow: 0 0 0 calc(var(--u) * .3) rgba(217, 163, 122, .85), 0 0 calc(var(--u) * 1.6) rgba(244, 220, 182, .9); }
+.round-btn.is-muted { filter: grayscale(.75) opacity(.6); }
+
+.link-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--mauve);
+  font: 600 calc(var(--u) * 1.1)/1.3 var(--sans);
+  letter-spacing: calc(var(--u) * .05);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 163, 122, .8);
+  text-underline-offset: calc(var(--u) * .4);
+  display: inline-flex; align-items: center; gap: calc(var(--u) * .5);
+}
+.link-btn svg { width: calc(var(--u) * 1.7); height: calc(var(--u) * 1.7); }
+.link-btn:hover { color: var(--deep); }
+.panel-crest { display: grid; place-items: center; margin-bottom: calc(var(--u) * .6); }
+.panel-crest svg { width: calc(var(--u) * 6); height: calc(var(--u) * 6); filter: drop-shadow(0 3px 5px rgba(123, 74, 107, .4)); }
+
+.overlay {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--u) * 2);
+}
+#overlay-root { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+#overlay-root > * { pointer-events: auto; }
+
+/* ---------------------------- 开屏 ---------------------------- */
+.loading-screen {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 248, 244, .4), rgba(123, 74, 107, .55) 78%),
+    url("assets/images/bg-menu.png") center/cover no-repeat;
+  flex-direction: column; text-align: center;
+  transition: opacity .5s ease;
+}
+.loading-screen.fade-out { opacity: 0; pointer-events: none; }
+.loading-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.loader-art { width: calc(var(--u) * 21); height: calc(var(--u) * 21); filter: drop-shadow(0 calc(var(--u) * .8) calc(var(--u) * 1.6) rgba(74, 44, 64, .5)); }
+.ld-ring { transform-origin: 130px 130px; animation: spin 11s linear infinite; }
+.ld-bottle { transform-origin: 130px 140px; animation: bottleTilt 2.8s ease-in-out infinite; }
+.ld-drops path { animation: dropRise 2s ease-in-out infinite; }
+.ld-drops path:nth-child(2) { animation-delay: .6s; }
+.ld-drops path:nth-child(3) { animation-delay: 1.2s; }
+.ld-brand {
+  margin-top: calc(var(--u) * .4);
+  font: 700 calc(var(--u) * 1.5)/1 var(--serif);
+  letter-spacing: calc(var(--u) * .45);
+  color: var(--pearl);
+  text-shadow: 0 calc(var(--u) * .2) calc(var(--u) * 1) rgba(74, 44, 64, .9);
+}
+.ld-title {
+  margin-top: calc(var(--u) * .5);
+  font: 700 calc(var(--u) * 3.1)/1.1 var(--serif);
+  letter-spacing: calc(var(--u) * .18);
+  color: var(--pearl);
+  text-shadow: 0 0 calc(var(--u) * 1.6) rgba(255, 255, 255, .7), 0 calc(var(--u) * .3) calc(var(--u) * 1.2) rgba(74, 44, 64, .8);
+}
+.ld-orbit { position: relative; width: calc(var(--u) * 18); height: calc(var(--u) * 2); margin-top: calc(var(--u) * 1.2); }
+.ld-orbit span {
+  position: absolute; top: 50%; left: 50%; width: calc(var(--u) * .7); height: calc(var(--u) * .7);
+  border-radius: 50%; background: var(--gold-lt);
+  box-shadow: 0 0 calc(var(--u) * .9) #fff, 0 0 calc(var(--u) * 1.8) var(--gold);
+  animation: orbit 2.4s ease-in-out infinite;
+}
+.ld-orbit span:nth-child(2) { animation-delay: .35s; }
+.ld-orbit span:nth-child(3) { animation-delay: .7s; }
+.ld-text {
+  margin-top: calc(var(--u) * 1);
+  font: 600 calc(var(--u) * 1.05)/1 var(--serif);
+  letter-spacing: calc(var(--u) * .36);
+  color: #fff3e8;
+  text-shadow: 0 2px 5px rgba(74, 44, 64, .9);
+}
+.ld-tip {
+  margin-top: calc(var(--u) * .8); max-width: calc(var(--u) * 48);
+  font: 500 calc(var(--u) * 1.05)/1.5 var(--sans);
+  color: var(--pearl); opacity: .92;
+  text-shadow: 0 2px 4px rgba(74, 44, 64, .9);
+  min-height: calc(var(--u) * 3);
+}
+.ld-tip.tip-in { animation: tipIn .5s ease; }
+
+/* ---------------------------- 首页 ---------------------------- */
+.menu-screen { background: linear-gradient(100deg, rgba(74, 44, 64, .3), transparent 60%); }
+.menu-card {
+  width: min(calc(var(--u) * 56), 86%);
+  padding: calc(var(--u) * 3.4) calc(var(--u) * 4) calc(var(--u) * 2.8);
+  text-align: center;
+  animation: panelIn .55s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.menu-crest { display: grid; place-items: center; margin-bottom: calc(var(--u) * .6); }
+.menu-crest svg { width: calc(var(--u) * 7); height: calc(var(--u) * 7); filter: drop-shadow(0 4px 6px rgba(123, 74, 107, .4)); }
+.menu-kicker { font: 700 calc(var(--u) * 1)/1 var(--serif); letter-spacing: calc(var(--u) * .42); color: var(--gold); }
+.menu-title {
+  margin: calc(var(--u) * .7) 0 calc(var(--u) * .3);
+  font: 700 calc(var(--u) * 4.2)/1.08 var(--serif);
+  letter-spacing: calc(var(--u) * .1);
+  color: var(--mauve);
+  text-shadow: 0 calc(var(--u) * .18) 0 rgba(255, 255, 255, .9), 0 calc(var(--u) * .4) calc(var(--u) * 1.2) rgba(123, 74, 107, .35);
+}
+.menu-rule { display: flex; align-items: center; gap: calc(var(--u) * 1); margin: calc(var(--u) * .6) auto; width: 68%; color: var(--gold); }
+.menu-rule i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.menu-rule span { font-size: calc(var(--u) * 1.2); }
+.menu-sub { font: 500 calc(var(--u) * 1.4)/1.4 var(--serif); letter-spacing: calc(var(--u) * .12); color: var(--deep); }
+.menu-progress {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: calc(var(--u) * .5) calc(var(--u) * 1.6);
+  margin: calc(var(--u) * 1.8) 0 calc(var(--u) * 1.7);
+  font: 600 calc(var(--u) * 1)/1.3 var(--sans); color: var(--mauve);
+}
+.menu-progress span { padding: calc(var(--u) * .45) calc(var(--u) * 1.1); border-radius: 999px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(217, 163, 122, .5); }
+.menu-actions { display: flex; gap: calc(var(--u) * 1.2); justify-content: center; flex-wrap: wrap; }
+.menu-links { display: flex; gap: calc(var(--u) * 2.2); justify-content: center; margin-top: calc(var(--u) * 1.8); }
+
+/* ---------------------------- HUD ---------------------------- */
+#hud { position: absolute; inset: 0 0 auto 0; z-index: 12; display: flex; align-items: flex-start; justify-content: space-between; padding: calc(var(--u) * 1.6) calc(var(--u) * 2); pointer-events: none; }
+#hud > * { pointer-events: auto; }
+.hud-left { display: flex; flex-direction: column; gap: calc(var(--u) * .5); }
+.hud-badge {
+  padding: calc(var(--u) * .8) calc(var(--u) * 1.5);
+  border-radius: calc(var(--u) * 1.2);
+  background: linear-gradient(150deg, rgba(255, 250, 246, .92), rgba(240, 210, 226, .88));
+  border: 1px solid rgba(217, 163, 122, .8);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), 0 4px 12px rgba(74, 44, 64, .3);
+  backdrop-filter: blur(8px);
+}
+.hud-chapter { font: 600 calc(var(--u) * .88)/1.2 var(--sans); letter-spacing: .04em; color: var(--gold); }
+.hud-level { font: 700 calc(var(--u) * 1.5)/1.2 var(--serif); color: var(--mauve); }
+.hud-name { font: 500 calc(var(--u) * .95)/1.2 var(--sans); color: var(--deep); }
+.hud-specs { display: flex; gap: calc(var(--u) * .5); flex-wrap: wrap; }
+.hud-specs span {
+  padding: calc(var(--u) * .3) calc(var(--u) * .9); border-radius: 999px;
+  font: 600 calc(var(--u) * .82)/1.2 var(--sans);
+  color: var(--pearl); background: rgba(123, 74, 107, .72);
+  border: 1px solid rgba(244, 220, 182, .55);
+  text-shadow: 0 1px 2px rgba(74, 44, 64, .7);
+}
+.hud-center { text-align: center; padding-top: calc(var(--u) * .3); }
+.hud-step-label { font: 600 calc(var(--u) * .85)/1 var(--serif); letter-spacing: .24em; color: var(--pearl); text-shadow: 0 2px 4px rgba(74, 44, 64, .9); }
+.hud-step-name { margin-top: calc(var(--u) * .4); font: 700 calc(var(--u) * 2)/1 var(--serif); letter-spacing: .14em; color: var(--pearl); text-shadow: 0 0 calc(var(--u) * 1.2) rgba(255, 255, 255, .8), 0 3px 6px rgba(74, 44, 64, .9); }
+.hud-right { display: flex; gap: calc(var(--u) * .7); align-items: center; }
+
+#bottom-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 14;
+  min-height: calc(var(--u) * 11);
+  padding: calc(var(--u) * .8) calc(var(--u) * 2.4) calc(var(--u) * .9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * .5);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 246, .6), rgba(255, 246, 242, .93) 22%, rgba(247, 222, 234, .96)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .18) 0 2px, transparent 2px 9px);
+  border-top: calc(var(--u) * .2) solid rgba(217, 163, 122, .85);
+  box-shadow: 0 calc(var(--u) * -.5) calc(var(--u) * 2) rgba(74, 44, 64, .28), inset 0 2px 0 rgba(255, 255, 255, .8);
+  backdrop-filter: blur(10px);
+}
+.bar-title {
+  font: 700 calc(var(--u) * 1)/1 var(--serif); letter-spacing: .26em;
+  color: var(--gold); text-transform: uppercase;
+}
+.bar-caption { font: 600 calc(var(--u) * 1)/1.2 var(--sans); color: var(--mauve); }
+.bar-caption b { color: var(--deep); font-size: calc(var(--u) * 1.15); }
+.palette-row { display: flex; gap: calc(var(--u) * 1.3); align-items: center; justify-content: center; flex-wrap: wrap; }
+.lacquer-chip {
+  position: relative; width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4);
+  border-radius: 50%; cursor: pointer; padding: 0;
+  background: radial-gradient(circle at 32% 26%, #ffffff, var(--chip) 42%, color-mix(in srgb, var(--chip), #4a2c40 45%) 100%);
+  border: calc(var(--u) * .2) solid rgba(244, 220, 182, .95);
+  box-shadow:
+    inset 0 calc(var(--u) * .2) calc(var(--u) * .4) rgba(255, 255, 255, .9),
+    inset 0 calc(var(--u) * -.4) calc(var(--u) * 1) rgba(74, 44, 64, .35),
+    0 calc(var(--u) * .3) calc(var(--u) * .9) rgba(74, 44, 64, .35),
+    0 0 0 calc(var(--u) * .22) rgba(255, 248, 244, .6);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.lacquer-chip:hover { transform: translateY(calc(var(--u) * -.3)) scale(1.08); }
+.lacquer-chip.is-active { box-shadow: 0 0 0 calc(var(--u) * .3) var(--gold), 0 0 calc(var(--u) * 1.6) rgba(244, 220, 182, .95), inset 0 2px 4px rgba(255, 255, 255, .9); transform: scale(1.12); }
+.chip-glass { position: absolute; inset: 10% 14% 55% 14%; border-radius: 50% 50% 40% 40%; background: linear-gradient(180deg, rgba(255, 255, 255, .6), transparent); }
+.chip-shine { position: absolute; left: 22%; top: 18%; width: 22%; height: 14%; border-radius: 50%; background: rgba(255, 255, 255, .85); filter: blur(1px); }
+
+.tray-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; padding: calc(var(--u) * .3) 0; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.tray-scroll::-webkit-scrollbar { height: calc(var(--u) * .5); }
+.tray-scroll::-webkit-scrollbar-thumb { background: rgba(217, 163, 122, .8); border-radius: 999px; }
+.tray-row { display: flex; gap: calc(var(--u) * .9); align-items: flex-start; justify-content: flex-start; width: max-content; margin: 0 auto; padding-right: calc(var(--u) * 9); }
+.tray-btn {
+  width: calc(var(--u) * 6.4); flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .25);
+  background: none; border: none; cursor: pointer; padding: 0;
+  transition: transform .2s ease;
+}
+.tray-btn svg { width: calc(var(--u) * 5.6); height: calc(var(--u) * 5.6); transition: filter .2s ease, transform .2s ease; }
+.tray-btn:hover { transform: translateY(calc(var(--u) * -.35)); }
+.tray-btn:hover svg { filter: brightness(1.1) drop-shadow(0 3px 5px rgba(123, 74, 107, .45)); }
+.tray-btn.is-active svg { transform: scale(1.1); filter: drop-shadow(0 0 calc(var(--u) * .8) rgba(244, 220, 182, 1)); }
+.tray-btn.is-target { position: relative; }
+.tray-btn.is-target::before {
+  content: ""; position: absolute; top: calc(var(--u) * -.3); left: 50%; transform: translateX(-50%);
+  width: calc(var(--u) * .7); height: calc(var(--u) * .7); border-radius: 50%;
+  background: var(--gold-lt); box-shadow: 0 0 calc(var(--u) * .9) #fff, 0 0 calc(var(--u) * 1.6) var(--gold);
+  animation: hintPulse 1.8s ease-in-out infinite;
+}
+.tray-name { font: 600 calc(var(--u) * .72)/1.2 var(--sans); color: var(--mauve); white-space: nowrap; max-width: calc(var(--u) * 7); overflow: hidden; text-overflow: ellipsis; }
+.tray-medal.is-active { filter: drop-shadow(0 0 calc(var(--u) * .6) rgba(217, 163, 122, .9)); }
+.confirm-btn {
+  position: absolute; right: calc(var(--u) * 2.2); bottom: calc(var(--u) * 2.2);
+  width: calc(var(--u) * 6.2); height: calc(var(--u) * 6.2);
+  border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: calc(var(--u) * .22) solid rgba(255, 250, 240, .95);
+  background: radial-gradient(circle at 32% 24%, #b8e6ca, #63c68f 48%, #2f8a5b 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, .85), inset 0 -5px 10px rgba(31, 90, 60, .5), 0 5px 14px rgba(74, 44, 64, .4), 0 0 0 calc(var(--u) * .25) rgba(255, 248, 244, .6);
+  transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+}
+.confirm-btn svg { width: 62%; height: 62%; filter: drop-shadow(0 1px 2px rgba(31, 90, 60, .7)); }
+.confirm-btn:disabled { filter: grayscale(.75) opacity(.55); cursor: default; }
+.confirm-btn.is-ready { animation: readyPulse 1.6s ease-in-out infinite; }
+.confirm-btn.is-ready:hover { transform: scale(1.09); }
+
+/* 打磨阶段与所有非游玩阶段不显示底部栏：对齐原作构图，也让揭幕整手完整可见 */
+.step-file #bottom-bar,
+.phase-menu #bottom-bar,
+.phase-reveal #bottom-bar,
+.phase-complete #bottom-bar { display: none; }
+.step-file #stage-hint { bottom: calc(var(--u) * 9.5); }
+
+/* ---------------------------- 引导 ---------------------------- */
+#guide-layer { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.guide-wrap { position: absolute; inset: 0; transition: opacity .45s ease; }
+.guide-wrap.is-done { opacity: 0; }
+.guide-ripple {
+  position: absolute; width: calc(var(--u) * 8); height: calc(var(--u) * 8);
+  border-radius: 50%; border: calc(var(--u) * .2) solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 calc(var(--u) * 2) rgba(244, 220, 182, .8), inset 0 0 calc(var(--u) * 1.4) rgba(255, 255, 255, .5);
+  animation: ripple 1.8s ease-out infinite;
+}
+.guide-cursor { position: absolute; width: calc(var(--u) * 7); height: calc(var(--u) * 9); filter: drop-shadow(0 calc(var(--u) * .5) calc(var(--u) * .8) rgba(74, 44, 64, .55)); }
+.guide-cursor svg { width: 100%; height: 100%; }
+.guide-bubble {
+  position: absolute; padding: calc(var(--u) * .7) calc(var(--u) * 1.5);
+  border-radius: 999px; white-space: nowrap;
+  font: 700 calc(var(--u) * 1.1)/1.2 var(--sans); color: var(--pearl);
+  background: linear-gradient(150deg, rgba(199, 106, 149, .96), rgba(123, 74, 107, .96));
+  border: 1px solid rgba(244, 220, 182, .9);
+  box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.2) rgba(74, 44, 64, .45), inset 0 2px 3px rgba(255, 255, 255, .4);
+}
+.guide-skip {
+  position: absolute; right: calc(var(--u) * 2.5); bottom: calc(var(--u) * 17);
+  pointer-events: auto; cursor: pointer;
+  padding: calc(var(--u) * .6) calc(var(--u) * 1.6);
+  border-radius: 999px; color: var(--mauve);
+  font: 700 calc(var(--u) * .95)/1.2 var(--sans); letter-spacing: .08em;
+  background: rgba(255, 250, 246, .95);
+  border: 1px solid rgba(217, 163, 122, .9);
+  box-shadow: 0 3px 8px rgba(74, 44, 64, .3);
+}
+.g-hold .guide-ripple { left: 46%; top: 54%; }
+.g-hold .guide-cursor { left: 47%; top: 52%; animation: guidePress 1.5s ease-in-out infinite; }
+.g-hold .guide-bubble { left: 55%; top: 55%; }
+.g-drag .guide-ripple { left: 45%; top: 50%; }
+.g-drag .guide-cursor { left: 44%; top: 48%; animation: guideSweep 1.9s ease-in-out infinite; }
+.g-drag .guide-bubble { left: 52%; top: 56%; }
+.g-place .guide-ripple { left: 46%; top: 36%; }
+.g-place .guide-cursor { left: 36%; top: 58%; animation: guidePlace 2.1s ease-in-out infinite; }
+.g-place .guide-bubble { left: 30%; top: 70%; }
+
+/* ---------------------------- 揭幕 ---------------------------- */
+.reveal-screen {
+  flex-direction: column; justify-content: flex-start; gap: calc(var(--u) * .8);
+  padding-top: 7.5%;
+  background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(74, 44, 64, .22) 100%);
+  cursor: pointer;
+}
+.reveal-praise {
+  font: 700 calc(var(--u) * 5.4)/1 var(--serif);
+  letter-spacing: calc(var(--u) * .1);
+  color: var(--pearl);
+  text-shadow: 0 0 calc(var(--u) * 2) rgba(255, 255, 255, .95), 0 calc(var(--u) * .3) calc(var(--u) * .6) var(--deep), 0 calc(var(--u) * .7) calc(var(--u) * 2) rgba(74, 44, 64, .8);
+  animation: praiseIn .6s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.reveal-flawless {
+  font: 700 calc(var(--u) * 1.05)/1 var(--serif); letter-spacing: .3em;
+  color: var(--mauve); text-shadow: 0 1px 0 #fff, 0 2px 7px rgba(255, 255, 255, .9);
+}
+.reveal-stars { display: flex; gap: calc(var(--u) * 1); }
+.reveal-stars .star { opacity: .4; filter: grayscale(.7); transform: scale(.85); }
+.reveal-stars .star.is-lit { opacity: 1; filter: none; transform: scale(1); animation: starPop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.reveal-stars .star:nth-child(2) { animation-delay: .12s; }
+.reveal-stars .star:nth-child(3) { animation-delay: .24s; }
+.reveal-stars svg { width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); }
+.reveal-meta { display: flex; gap: calc(var(--u) * 2); font: 600 calc(var(--u) * 1.1)/1.3 var(--sans); color: var(--pearl); text-shadow: 0 2px 4px rgba(74, 44, 64, .9); }
+.reveal-actions {
+  position: absolute; left: 3.5%; bottom: 10.5%; margin: 0;
+  display: flex; gap: calc(var(--u) * 1);
+}
+.reveal-actions .is-done { filter: saturate(.6) brightness(1.1); }
+.reveal-tap {
+  position: absolute; left: 3.5%; bottom: 4.5%; margin: 0; width: max-content;
+  background: none; border: none; cursor: pointer;
+  font: 700 calc(var(--u) * 2)/1 var(--serif); letter-spacing: calc(var(--u) * .2);
+  color: var(--pearl);
+  text-shadow: 0 0 calc(var(--u) * 1.2) rgba(255, 255, 255, .9), 0 calc(var(--u) * .3) calc(var(--u) * .9) rgba(123, 74, 107, .9);
+  animation: hintPulse 1.5s ease-in-out infinite;
+}
+.complete-panel, .pause-panel, .tutorial-panel, .domain-panel {
+  padding: calc(var(--u) * 3) calc(var(--u) * 4); text-align: center;
+  max-width: min(calc(var(--u) * 56), 88%);
+  animation: panelIn .5s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.complete-panel h1, .pause-panel h2, .tutorial-panel h2, .domain-panel h2 {
+  font: 700 calc(var(--u) * 2.8)/1.2 var(--serif); color: var(--mauve); margin: calc(var(--u) * .5) 0;
+}
+.complete-panel p, .domain-panel p { font: 500 calc(var(--u) * 1.2)/1.6 var(--sans); color: var(--deep); }
+.complete-score { font: 700 calc(var(--u) * 3.4)/1 var(--serif); color: var(--gold); margin: calc(var(--u) * 1.2) 0 calc(var(--u) * 1.8); text-shadow: 0 2px 0 #fff, 0 5px 10px rgba(123, 74, 107, .35); }
+.pause-panel .btn, .tutorial-panel .btn { display: flex; width: 100%; margin-top: calc(var(--u) * .8); }
+.tutorial-panel ol { text-align: left; font: 500 calc(var(--u) * 1.15)/1.7 var(--sans); color: var(--mauve); padding-left: calc(var(--u) * 2); }
+.tutorial-panel li { margin-bottom: calc(var(--u) * .5); }
+.domain-panel .panel-crest svg { filter: drop-shadow(0 3px 6px rgba(123, 74, 107, .5)); }
+.domain-brand { margin-top: calc(var(--u) * 1.2); font: 700 calc(var(--u) * 1.1)/1 var(--serif); letter-spacing: .3em; color: var(--gold); }
+
+/* ---------------------------- 分享 ---------------------------- */
+.share-backdrop { position: absolute; inset: 0; background: rgba(40, 22, 38, .55); backdrop-filter: blur(3px); z-index: 40; }
+.share-sheet {
+  position: absolute; z-index: 41; left: 50%; bottom: 0;
+  width: min(calc(var(--u) * 72), 94%); max-height: 92%;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 3) calc(var(--u) * 2);
+  transform: translate(-50%, 110%);
+  transition: transform .42s cubic-bezier(.18, 1.1, .35, 1);
+  overflow-y: auto; text-align: center;
+  border-radius: calc(var(--u) * 2.4) calc(var(--u) * 2.4) 0 0;
+}
+.share-sheet.is-open { transform: translate(-50%, 0); }
+.share-handle { width: calc(var(--u) * 7); height: calc(var(--u) * .5); border-radius: 999px; background: rgba(217, 163, 122, .7); margin: 0 auto calc(var(--u) * .8); }
+.share-close { position: absolute; right: calc(var(--u) * 1.4); top: calc(var(--u) * 1.4); width: calc(var(--u) * 3.2); height: calc(var(--u) * 3.2); border-radius: 50%; border: 1px solid rgba(217, 163, 122, .8); background: rgba(255, 250, 246, .9); cursor: pointer; display: grid; place-items: center; }
+.share-close svg { width: 60%; height: 60%; }
+.share-sheet h2 { font: 700 calc(var(--u) * 2.4)/1.2 var(--serif); color: var(--mauve); margin: calc(var(--u) * .3) 0; }
+.share-sub { font: 500 calc(var(--u) * 1.1)/1.4 var(--sans); color: var(--deep); }
+.share-field { display: flex; align-items: center; gap: calc(var(--u) * 1); justify-content: center; margin: calc(var(--u) * 1.4) 0 calc(var(--u) * .6); }
+.share-field span { font: 700 calc(var(--u) * .95)/1 var(--serif); letter-spacing: .12em; color: var(--gold); }
+.share-field input {
+  width: min(calc(var(--u) * 30), 60%);
+  padding: calc(var(--u) * .75) calc(var(--u) * 1.4);
+  border-radius: 999px; border: 1px solid rgba(217, 163, 122, .85);
+  background: rgba(255, 255, 255, .82); color: var(--ink);
+  font: 500 calc(var(--u) * 1.1)/1.3 var(--sans); outline: none;
+  box-shadow: inset 0 2px 5px rgba(123, 74, 107, .12);
+}
+.share-field input:focus { border-color: var(--deep); box-shadow: 0 0 0 3px rgba(199, 106, 149, .25); }
+.share-preview {
+  margin: 0 auto calc(var(--u) * 1.2); padding: calc(var(--u) * .6) calc(var(--u) * 1.4);
+  width: fit-content; max-width: 90%; border-radius: 999px;
+  font: 600 calc(var(--u) * 1.05)/1.4 var(--sans); color: var(--mauve);
+  background: rgba(255, 255, 255, .6); border: 1px dashed rgba(217, 163, 122, .8);
+}
+.share-native { margin-bottom: calc(var(--u) * 1); }
+.share-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * .8); }
+.share-plat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .35);
+  padding: calc(var(--u) * .8) calc(var(--u) * .3);
+  border-radius: calc(var(--u) * 1.1); cursor: pointer;
+  border: 1px solid rgba(217, 163, 122, .75);
+  background: linear-gradient(155deg, rgba(255, 252, 248, .96), rgba(243, 218, 232, .95));
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .9), 0 3px 7px rgba(74, 44, 64, .22);
+  transition: transform .18s ease, box-shadow .18s ease;
+  animation: platIn .4s cubic-bezier(.2, 1.3, .4, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+.share-plat:hover { transform: translateY(calc(var(--u) * -.3)) scale(1.04); box-shadow: 0 6px 14px rgba(123, 74, 107, .35); }
+.share-plat.is-card { background: linear-gradient(155deg, rgba(255, 246, 232, .97), rgba(238, 214, 198, .95)); }
+.plat-icon svg { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+.plat-name { font: 700 calc(var(--u) * .82)/1.2 var(--sans); color: var(--mauve); }
+.share-note { margin: calc(var(--u) * 1.1) 0 calc(var(--u) * .4); font: 500 calc(var(--u) * .9)/1.5 var(--sans); color: var(--deep); opacity: .85; }
+.share-copy { margin-top: calc(var(--u) * .3); }
+@media (max-width: 700px) { .share-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ----------------------- Toast / 拖影 / 其它 ----------------------- */
+#toast {
+  position: absolute; z-index: 60; left: 50%; bottom: calc(var(--u) * 18);
+  transform: translate(-50%, calc(var(--u) * 1.5));
+  padding: calc(var(--u) * .8) calc(var(--u) * 2);
+  border-radius: 999px; opacity: 0; pointer-events: none;
+  font: 700 calc(var(--u) * 1.1)/1.3 var(--sans); color: var(--pearl);
+  background: linear-gradient(150deg, rgba(199, 106, 149, .96), rgba(123, 74, 107, .96));
+  border: 1px solid rgba(244, 220, 182, .9);
+  box-shadow: 0 6px 18px rgba(74, 44, 64, .45), inset 0 2px 3px rgba(255, 255, 255, .4);
+  transition: opacity .25s ease, transform .25s ease;
+  white-space: nowrap;
+}
+#toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.drag-ghost {
+  position: fixed; z-index: 100; pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.05);
+  filter: drop-shadow(0 8px 12px rgba(74, 44, 64, .5));
+  transition: filter .15s ease;
+}
+.drag-ghost.is-valid { filter: drop-shadow(0 0 14px rgba(255, 240, 200, 1)) drop-shadow(0 8px 12px rgba(74, 44, 64, .5)); }
+.drag-ghost svg { width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
+
+/* ---------------------------- 动画 ---------------------------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bottleTilt { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes dropRise { 0% { opacity: 0; transform: translateY(14px) scale(.6); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px) scale(1.1); } }
+@keyframes orbit { 0% { transform: translate(-50%, -50%) translateX(calc(var(--u) * -8)) scale(.5); opacity: 0; } 35% { opacity: 1; } 50% { transform: translate(-50%, -50%) translateX(0) scale(1.2); } 100% { transform: translate(-50%, -50%) translateX(calc(var(--u) * 8)) scale(.5); opacity: 0; } }
+@keyframes tipIn { from { opacity: 0; transform: translateY(8px); } to { opacity: .92; transform: none; } }
+@keyframes hintPulse { 0%, 100% { opacity: .82; transform: translateY(0); } 50% { opacity: 1; transform: translateY(calc(var(--u) * -.25)); } }
+@keyframes ripple { 0% { transform: scale(.5); opacity: .95; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes guidePress { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(calc(var(--u) * 1.4)) scale(.92); } }
+@keyframes guideSweep { 0%, 100% { transform: translateX(calc(var(--u) * -3)); } 50% { transform: translateX(calc(var(--u) * 4)); } }
+@keyframes guidePlace { 0% { transform: translate(0, 0) rotate(-8deg); opacity: .3; } 30% { opacity: 1; } 70% { transform: translate(calc(var(--u) * 10), calc(var(--u) * -10)) rotate(6deg); } 100% { transform: translate(calc(var(--u) * 12), calc(var(--u) * -12)) rotate(6deg); opacity: 0; } }
+@keyframes readyPulse { 0%, 100% { box-shadow: inset 0 2px 4px rgba(255, 255, 255, .85), 0 5px 14px rgba(74, 44, 64, .4), 0 0 0 calc(var(--u) * .25) rgba(255, 248, 244, .6); } 50% { box-shadow: inset 0 2px 4px rgba(255, 255, 255, .9), 0 5px 14px rgba(74, 44, 64, .4), 0 0 0 calc(var(--u) * .6) rgba(99, 198, 143, .5), 0 0 calc(var(--u) * 2) rgba(99, 198, 143, .85); } }
+@keyframes praiseIn { from { opacity: 0; transform: scale(.6) translateY(calc(var(--u) * 2)); } to { opacity: 1; transform: none; } }
+@keyframes starPop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(calc(var(--u) * 2.5)) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes platIn { from { opacity: 0; transform: translateY(calc(var(--u) * 1.5)) scale(.85); } to { opacity: 1; transform: none; } }
+
+/* 小屏等比缩放保持横屏；不切换为竖屏布局 */
+@media (max-aspect-ratio: 1/1) {
+  #app { --u: min(1.35vw, 1.7778vh); }
+  .hud-specs { display: none; }
+  .tray-name { display: none; }
+}
+
+</style>
+  <style data-inlined="src/sdk/sdk-styles.css">
+/* ============================================================
+ * 公共 SDK 样式（广告占位遮罩 / 反调试遮罩）
+ * 由 sdk/gamesdk.js 在「游戏未提供自定义 overlay」时自动注入使用。
+ * 游戏若用自己的 UI（如 #screen-ad），仍可 bindOverlay 接管，无需本文件。
+ * ============================================================ */
+
+/* ---------- 广告占位遮罩 ---------- */
+.sdk-ad-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 6, 10, 0.82);
+  backdrop-filter: blur(2px);
+}
+.sdk-ad-screen.hidden {
+  display: none;
+}
+.sdk-ad-box {
+  text-align: center;
+  color: #f4ead8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 28px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(20, 16, 22, 0.9);
+  min-width: 220px;
+}
+.sdk-ad-spinner {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 14px;
+  border: 4px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #ffcf6a;
+  border-radius: 50%;
+  animation: sdk-spin 0.9s linear infinite;
+}
+@keyframes sdk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sdk-ad-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.sdk-ad-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+/* ---------- 反调试 / 锁定全屏遮罩（独立部署时可用） ---------- */
+.sdk-lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0908;
+  color: #ffd9c0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  padding: 24px;
+}
+.sdk-lock-screen.hidden {
+  display: none;
+}
+.sdk-lock-panel {
+  max-width: 320px;
+}
+.sdk-lock-panel h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.sdk-lock-countdown {
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+</style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  
+
+  <!-- 公共 SDK：本地源码版（离线兜底，window.GameSDK） -->
+  <script data-inlined="src/sdk/sdk.config.js">
+/**
+ * BLUSH NAIL ATELIER · SDK 游戏级配置（window.SDK_CONFIG）
+ * ------------------------------------------------------------------
+ * 本文件是本地源码版 SDK 的默认值；运行时 core/sdk.js 会用
+ * config/domains.config.js 与 config/ads.config.js 覆盖域名与广告参数，
+ * 因此域名白名单的「唯一权威」始终是 config/domains.config.js。
+ */
+(function (root) {
+  const SDK_CONFIG = {
+    appId: "blush-nail-atelier",
+    appName: "Blush Nail Atelier",
+    version: "1.0.0",
+
+    // 域名授权（与 config/domains.config.js 保持一致）
+    domain: {
+      enabled: true,
+      allowedHosts: ["localhost", "127.0.0.1", "::1", "pipygames.com", "www.pipygames.com"],
+      redirectUrl: "https://pipygames.com",
+      redirectDelayMs: 3000,
+      allowFileProtocol: true,
+      allowIframe: true,
+      debug: false
+    },
+
+    // 广告位（与 config/ads.config.js 对齐；未开通账号时 enabled:false 静默降级）
+    ads: {
+      enabled: false,
+      provider: "mock",
+      testMode: true,
+      global: {
+        pauseGameDuringAd: true,
+        muteAudioDuringAd: true,
+        fillTimeoutMs: 9000,
+        simulateMs: 1300
+      },
+      placements: {
+        stageClear:  { format: "interstitial", id: "blushnail_clear",  enabled: true,  everyNLevels: 4, cooldownMs: 45000, sdk: "" },
+        doubleStars: { format: "rewarded",     id: "blushnail_double", enabled: true,  maxPerRun: 1, cooldownMs: 0, sdk: "" },
+        unlockDecor: { format: "rewarded",     id: "blushnail_unlock", enabled: true,  maxPerRun: 1, cooldownMs: 0, sdk: "" },
+        revive:      { format: "rewarded",     id: "blushnail_revive", enabled: false, maxPerRun: 1, cooldownMs: 0, sdk: "" },
+        gameOver:    { format: "interstitial", id: "blushnail_over",   enabled: false, everyNPlays: 2, cooldownMs: 60000, sdk: "" }
+      },
+      providerConfig: { custom: { scriptUrl: "", adapterGlobal: "GameAdAdapter" } },
+      mockText: "A little sparkle break…"
+    },
+
+    // 运行时保护：只保留温和提示，避免误伤正常玩家与自动化测试
+    protect: {
+      enabled: true,
+      devtoolsAction: "warn",
+      devtoolsTrap: false,
+      disableContextMenu: false,
+      disableDevtoolsShortcuts: false,
+      integrity: false,
+      integrityToken: "",
+      heartbeatMs: 0,
+      reportUrl: ""
+    },
+
+    tracking: {
+      enabled: true,
+      bufferSize: 200,
+      endpoint: "",
+      debug: false,
+      autoEnv: true,
+      storageKey: "bna_sdk_events"
+    },
+
+    save: {
+      enabled: true,
+      key: "bna_sdk_save",
+      guard: { coins: 1e9, best: 1e9, count: 1e8 }
+    }
+  };
+
+  if (typeof window !== "undefined") window.SDK_CONFIG = SDK_CONFIG;
+  if (typeof module !== "undefined" && module.exports) module.exports = SDK_CONFIG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+  <script data-inlined="src/sdk/gamesdk.js">
+/* 自动生成：请勿手改。源码在 src/gamesdk.js，用 tools/build_dist.py 重新生成。 */
+;(function (root) {
+"use strict";
+
+/**
+ * 公共游戏 SDK（单文件源码 · ES Module）
+ * ------------------------------------------------------------------
+ * 能力：防破解（域名授权 / 反调试 / 配置完整性 / 存档防作弊）
+ *      + 事件监控（加载 / 开始 / 通关 / 失败 / 复活 / 广告 / 自定义）
+ *      + 广告调用（rewarded / interstitial，多平台适配）
+ *
+ * 设计原则：
+ *   - 离线单机可跑，不依赖任何 CDN / 外部脚本；
+ *   - 单文件，可被 build_dist.py 直接转成经典 <script> 全局版本；
+ *   - 接口稳定：ads 模块复刻原游戏 Ads 类的全部方法，旧游戏几乎零改动接入。
+ *
+ * 构建：node 不需要。请运行 `python sdk/tools/build_dist.py` 生成 sdk/gamesdk.js。
+ */
+
+/* ============================ 版本 / 盐 ============================ */
+const SDK_VERSION = "1.0.0";
+// 配置完整性校验盐。修改它会使已有的 integrityToken 失效（需重新生成）。
+const SDK_SALT = "g7Kp2xQ9vLm3Wn8TzR4bYc6";
+
+/* ============================ 小工具 ============================ */
+function isObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v);
+}
+function mergeDeep(...sources) {
+  const out = {};
+  for (const s of sources) {
+    if (!isObj(s)) continue;
+    for (const k in s) {
+      if (isObj(s[k]) && isObj(out[k])) out[k] = mergeDeep(out[k], s[k]);
+      else out[k] = s[k];
+    }
+  }
+  return out;
+}
+/** 稳定字符串哈希（djb2），用于配置/存档校验 */
+function djb2(str) {
+  let h = 5381;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+function checksum(obj) {
+  try {
+    return djb2(JSON.stringify(obj) + SDK_SALT);
+  } catch (e) {
+    return 0;
+  }
+}
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+}
+function safeSet(key, val) {
+  try {
+    window.localStorage.setItem(key, val);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* ============================ 默认配置 ============================ */
+const DEFAULT_CONFIG = {
+  // 游戏标识（埋点区分用）
+  appId: "unknown-game",
+  appName: "Unknown Game",
+  version: SDK_VERSION,
+
+  // 域名授权（防搬运 / 站点独占）
+  domain: {
+    enabled: true,
+    allowedHosts: ["localhost", "127.0.0.1", "::1"],
+    redirectUrl: "https://pipygames.com",
+    redirectDelayMs: 3000,
+    allowFileProtocol: true,
+    allowIframe: true,
+    debug: true
+  },
+
+  // 广告（接口与旧 Ads 类一致）
+  ads: {
+    enabled: false,
+    provider: "mock", // none | mock | y8bridge | custom
+    testMode: true,
+    global: {
+      pauseGameDuringAd: true,
+      muteAudioDuringAd: true,
+      fillTimeoutMs: 9000,
+      simulateMs: 1200
+    },
+    placements: {
+      revive: { format: "rewarded", id: "", enabled: true, maxPerRun: 1, cooldownMs: 0, sdk: "" },
+      doubleCoins: { format: "rewarded", id: "", enabled: true, maxPerRun: 1, cooldownMs: 0, sdk: "" },
+      stageClear: { format: "interstitial", id: "", enabled: true, everyNLevels: 3, cooldownMs: 45000, sdk: "" },
+      gameOver: { format: "interstitial", id: "", enabled: false, everyNPlays: 2, cooldownMs: 60000, sdk: "" }
+    },
+    providerConfig: {
+      custom: { scriptUrl: "", adapterGlobal: "GameAdAdapter" }
+    },
+    // mock 模式占位遮罩文案（游戏也可 bindOverlay 用自己的 UI）
+    mockText: "广告播放中…"
+  },
+
+  // 防破解（运行时保护）
+  protect: {
+    enabled: true,
+    // 反调试动作：off | warn(仅上报) | pause(暂停游戏) | blur(失焦) | redirect(跳授权页)
+    devtoolsAction: "warn",
+    // 用 debugger 陷阱检测 devtools 打开（打开时会明显卡顿，形成威慑）
+    devtoolsTrap: true,
+    // 生产环境屏蔽右键菜单
+    disableContextMenu: true,
+    // 屏蔽 F12 / Ctrl+Shift+I / Ctrl+U / Ctrl+S
+    disableDevtoolsShortcuts: true,
+    // 配置完整性校验（防止有人把 protect.enabled 改成 false 绕过）
+    integrity: true,
+    // integrityToken：由 tools/gen_token.js 生成；为空则不做强制校验
+    integrityToken: "",
+    // 篡改心跳上报间隔（毫秒），0 = 不心跳
+    heartbeatMs: 0,
+    // 篡改/埋点上报地址（空则只本地）
+    reportUrl: ""
+  },
+
+  // 事件监控（埋点）
+  tracking: {
+    enabled: true,
+    bufferSize: 200,
+    endpoint: "", // 上报地址（空 = 仅本地 console + localStorage）
+    debug: true,
+    autoEnv: true, // 自动附带 UA / 语言 / 分辨率 / 来源
+    storageKey: "sdk_events" // 本地事件缓冲落盘键
+  },
+
+  // 存档防作弊（可选，由游戏调用 SDK.shield）
+  save: {
+    enabled: true,
+    key: "save",
+    // 关键数值合理上限，超出视为作弊
+    guard: { coins: 1e9, best: 1e9, count: 1e8 }
+  }
+};
+
+/* ============================ 域名授权 ============================ */
+class DomainLock {
+  constructor(config) {
+    this.config = config || {};
+    this.result = null;
+  }
+  static normalize(host) {
+    return String(host || "").toLowerCase().replace(/\.$/, "");
+  }
+  static matchHost(host, pattern) {
+    const h = DomainLock.normalize(host);
+    let p = DomainLock.normalize(pattern);
+    if (!h || !p) return false;
+    if (p.startsWith("*.")) p = p.slice(2);
+    return h === p || h.endsWith("." + p);
+  }
+  inspect() {
+    const proto = location.protocol;
+    const host = location.hostname;
+    if (proto === "file:" && !this.config.allowFileProtocol) {
+      this.result = { allowed: false, host, protocol: proto, reason: "file-protocol" };
+      return this.result;
+    }
+    let allowed;
+    if (proto === "file:" && this.config.allowFileProtocol) {
+      allowed = true;
+    } else {
+      allowed = (this.config.allowedHosts || []).some((p) => DomainLock.matchHost(host, p));
+    }
+    this.result = { allowed, host, protocol: proto, reason: allowed ? "ok" : "host-not-allowed" };
+    if (this.config.debug) {
+      const tag = allowed ? "✔ 授权域名" : "✘ 未授权域名";
+      console.log("[SDK·Domain]", tag, "host=" + (host || "(file)"), "protocol=" + proto);
+    }
+    return this.result;
+  }
+  enforce(cb) {
+    const r = this.result || this.inspect();
+    if (r.allowed) return false;
+    const delay = Math.max(0, this.config.redirectDelayMs || 0);
+    if (cb && typeof cb.onLock === "function") cb.onLock(delay);
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const left = Math.max(0, delay - (Date.now() - started));
+      if (cb && typeof cb.onTick === "function") cb.onTick(left);
+      if (left <= 0) {
+        clearInterval(timer);
+        this.redirect();
+      }
+    }, 200);
+    setTimeout(() => this.redirect(), delay + 400); // 兜底：setInterval 被节流也保证跳转
+    return true;
+  }
+  redirect() {
+    const url = this.config.redirectUrl;
+    if (!url) return;
+    try {
+      if (window.top && window.top !== window.self && !this.config.allowIframe) {
+        window.top.location.href = url;
+        return;
+      }
+    } catch (e) {
+      /* 跨域 iframe 无法访问 top，直接跳当前窗口 */
+    }
+    location.replace(url);
+  }
+}
+
+/* ============================ 广告管理器 ============================ */
+class AdManager {
+  constructor(sdk) {
+    this.sdk = sdk;
+    this.provider = null;
+    this.ready = false;
+    this.overlay = null;
+    this.onAdStart = null;
+    this.onAdEnd = null;
+    this.usage = {};
+    this.lastShown = {};
+    this.playCount = 0;
+    this.levelCount = 0;
+    this._defaultOverlay = null;
+  }
+  get cfg() {
+    return this.sdk.config.ads;
+  }
+  bindOverlay(overlay) {
+    this.overlay = overlay;
+  }
+  get enabled() {
+    return !!this.cfg.enabled && this.cfg.provider !== "none";
+  }
+  async init() {
+    if (!this.enabled) {
+      this.ready = false;
+      if (this.cfg.debug !== false) console.log("[SDK·Ads] 未启用（config.ads.enabled=false）");
+      return;
+    }
+    try {
+      this.provider = await this._createProvider(this.cfg.provider);
+      this.ready = !!this.provider;
+      console.log("[SDK·Ads] provider =", this.cfg.provider, "ready =", this.ready);
+    } catch (e) {
+      console.warn("[SDK·Ads] 初始化失败，降级为无广告:", e);
+      this.ready = false;
+    }
+  }
+  resetRun() {
+    this.usage = {};
+    this.playCount += 1;
+    this.levelCount = 0;
+  }
+  onLevelCleared() {
+    this.levelCount += 1;
+  }
+  canShow(name) {
+    if (!this.enabled || !this.ready) return false;
+    const p = this.cfg.placements[name];
+    if (!p || p.enabled === false) return false;
+    const used = this.usage[name] || 0;
+    if (p.maxPerRun != null && used >= p.maxPerRun) return false;
+    const last = this.lastShown[name] || 0;
+    if (p.cooldownMs && Date.now() - last < p.cooldownMs) return false;
+    if (p.format === "interstitial" && p.everyNLevels) {
+      if (this.levelCount === 0 || this.levelCount % p.everyNLevels !== 0) return false;
+    }
+    return true;
+  }
+  async showRewarded(name) {
+    if (!this.canShow(name)) return false;
+    this.usage[name] = (this.usage[name] || 0) + 1;
+    this.lastShown[name] = Date.now();
+    this.sdk.track("ad", { placement: name, format: "rewarded", step: "start" });
+    this._fireStart();
+    let granted = false;
+    try {
+      const res = await this._withTimeout(this.provider.rewarded(name), this.cfg.global.fillTimeoutMs);
+      granted = res === true || res === "granted";
+      this.sdk.track("ad", { placement: name, format: "rewarded", step: "end", granted });
+    } catch (e) {
+      console.warn("[SDK·Ads] 激励广告失败:", e);
+      this.sdk.track("ad", { placement: name, format: "rewarded", step: "error", msg: String(e && e.message) });
+    }
+    this._fireEnd();
+    return granted;
+  }
+  async showInterstitial(name, ctx) {
+    if (!this.canShow(name)) return false;
+    this.usage[name] = (this.usage[name] || 0) + 1;
+    this.lastShown[name] = Date.now();
+    this.sdk.track("ad", { placement: name, format: "interstitial", step: "start", ctx });
+    this._fireStart();
+    try {
+      await this._withTimeout(this.provider.interstitial(name, ctx || {}), this.cfg.global.fillTimeoutMs);
+      this.sdk.track("ad", { placement: name, format: "interstitial", step: "end" });
+    } catch (e) {
+      console.warn("[SDK·Ads] 插屏失败:", e);
+      this.sdk.track("ad", { placement: name, format: "interstitial", step: "error", msg: String(e && e.message) });
+    }
+    this._fireEnd();
+    return true;
+  }
+  _fireStart() {
+    if (this.cfg.global.muteAudioDuringAd && this.onAdStart) this.onAdStart();
+  }
+  _fireEnd() {
+    if (this.cfg.global.muteAudioDuringAd && this.onAdEnd) this.onAdEnd();
+  }
+  _withTimeout(promise, ms) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const t = setTimeout(() => {
+        if (!done) {
+          done = true;
+          reject(new Error("ad-timeout"));
+        }
+      }, ms);
+      Promise.resolve(promise).then(
+        (v) => {
+          if (!done) {
+            done = true;
+            clearTimeout(t);
+            resolve(v);
+          }
+        },
+        (e) => {
+          if (!done) {
+            done = true;
+            clearTimeout(t);
+            reject(e);
+          }
+        }
+      );
+    });
+  }
+  // ---------- 平台适配
+  async _createProvider(kind) {
+    if (kind === "mock") return this._mockProvider();
+    if (kind === "custom") {
+      const c = this.cfg.providerConfig.custom;
+      if (c.scriptUrl) await this._loadScript(c.scriptUrl);
+      const adapter = window[c.adapterGlobal];
+      if (!adapter) throw new Error("自定义广告适配器不存在: " + c.adapterGlobal);
+      return {
+        rewarded: async (name) => adapter.showRewarded(this.cfg.placements[name] && this.cfg.placements[name].id),
+        interstitial: async (name) => adapter.showInterstitial(this.cfg.placements[name] && this.cfg.placements[name].id)
+      };
+    }
+    throw new Error("未知广告平台: " + kind);
+  }
+  _mockProvider() {
+    const self = this;
+    const run = (text) =>
+      new Promise((resolve) => {
+        const ov = self.overlay || self._ensureDefaultOverlay();
+        if (ov) ov.show(text || self.cfg.mockText || "广告播放中…");
+        setTimeout(() => {
+          if (ov) ov.hide();
+          resolve(true);
+        }, self.cfg.global.simulateMs);
+      });
+    return {
+      rewarded: () => run(self.cfg.mockText),
+      interstitial: () => run(self.cfg.mockText).then(() => true)
+    };
+  }
+  /** 无游戏 UI 时，SDK 自带一个占位遮罩（依赖 sdk-styles.css） */
+  _ensureDefaultOverlay() {
+    if (this._defaultOverlay) return this._defaultOverlay;
+    if (typeof document === "undefined") return null;
+    const el = document.createElement("div");
+    el.className = "sdk-ad-screen hidden";
+    el.innerHTML =
+      '<div class="sdk-ad-box"><div class="sdk-ad-spinner"></div><p class="sdk-ad-title"></p><p class="sdk-ad-note">AD · SDK</p></div>';
+    document.body.appendChild(el);
+    const title = el.querySelector(".sdk-ad-title");
+    this._defaultOverlay = {
+      show: (text) => {
+        title.textContent = text || this.cfg.mockText || "广告播放中…";
+        el.classList.remove("hidden");
+      },
+      hide: () => el.classList.add("hidden")
+    };
+    return this._defaultOverlay;
+  }
+  _loadScript(url) {
+    return new Promise((resolve, reject) => {
+      if (!url) return resolve();
+      const s = document.createElement("script");
+      s.src = url;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("脚本加载失败: " + url));
+      document.head.appendChild(s);
+    });
+  }
+}
+
+/* ============================ 防作弊（存档/数值） ============================ */
+class Shield {
+  constructor(sdk) {
+    this.sdk = sdk;
+  }
+  checksum(obj) {
+    return checksum(obj);
+  }
+  /** 记录当前存档校验和（游戏正常存盘后调用） */
+  save(obj, key) {
+    const k = "sdkchk_" + (key || this.sdk.config.save.key || "save");
+    safeSet(k, String(this.checksum(obj)));
+  }
+  /** 校验存档是否被改：未建立基线则建立；不一致视为 tamper */
+  verify(obj, key) {
+    const k = "sdkchk_" + (key || this.sdk.config.save.key || "save");
+    const stored = safeGet(k);
+    if (stored == null) {
+      this.save(obj, key);
+      return { tampered: false, reason: "no-baseline" };
+    }
+    const ok = String(this.checksum(obj)) === String(stored);
+    if (!ok) this.sdk.protect.fireTamper({ type: "save", key });
+    return { tampered: !ok, reason: ok ? "ok" : "mismatch" };
+  }
+  /** 用 Proxy 守护关键数值对象；篡改（超上限/负数）即报警 */
+  guard(obj, opts) {
+    const self = this;
+    const max = (opts && opts.max) || this.sdk.config.save.guard || {};
+    return new Proxy(obj, {
+      set(t, prop, val) {
+        if (typeof val === "number" && t[prop] != null) {
+          const cap = max[prop];
+          if (cap != null && (val > cap || val < 0)) {
+            self.sdk.protect.fireTamper({ type: "state", key: String(prop), value: val, cap });
+          }
+        }
+        t[prop] = val;
+        return true;
+      }
+    });
+  }
+}
+
+/* ============================ 事件监控（埋点） ============================ */
+class Tracker {
+  constructor(sdk) {
+    this.sdk = sdk;
+    this.buffer = [];
+    this.sending = false;
+    this._loadLocal();
+  }
+  _loadLocal() {
+    const raw = safeGet(this.sdk.config.tracking.storageKey);
+    if (raw) {
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) this.buffer = arr.slice(-(this.sdk.config.tracking.bufferSize || 200));
+      } catch (e) {
+        /* ignore */
+      }
+    }
+  }
+  _persist() {
+    safeSet(this.sdk.config.tracking.storageKey, JSON.stringify(this.buffer));
+  }
+  push(event, payload) {
+    if (!this.sdk.config.tracking.enabled) return null;
+    const rec = Object.assign(
+      { app: this.sdk.config.appId, ver: this.sdk.config.version, event, ts: Date.now() },
+      payload || {}
+    );
+    if (this.sdk.config.tracking.autoEnv) rec.env = this._env();
+    this.buffer.push(rec);
+    const max = this.sdk.config.tracking.bufferSize || 200;
+    if (this.buffer.length > max) this.buffer.splice(0, this.buffer.length - max);
+    if (this.sdk.config.tracking.debug) console.log("[SDK·track]", event, payload || {});
+    this._persist();
+    this._maybeSend();
+    return rec;
+  }
+  _env() {
+    try {
+      return {
+        ua: navigator.userAgent,
+        lang: navigator.language,
+        w: window.innerWidth,
+        h: window.innerHeight,
+        host: location.host,
+        ref: document.referrer || ""
+      };
+    } catch (e) {
+      return {};
+    }
+  }
+  _maybeSend() {
+    const ep = this.sdk.config.tracking.endpoint;
+    if (!ep || this.sending || this.buffer.length === 0) return;
+    this.sending = true;
+    const batch = this.buffer.splice(0);
+    fetch(ep, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ events: batch }),
+      keepalive: true
+    })
+      .catch(() => {
+        this.buffer = batch.concat(this.buffer); // 离线：放回缓冲，下次再发
+      })
+      .finally(() => {
+        this.sending = false;
+        this._persist();
+      });
+  }
+}
+
+/* ============================ 运行时保护编排 ============================ */
+class Protector {
+  constructor(sdk) {
+    this.sdk = sdk;
+    this.domainResult = null;
+    this._devtoolsOpen = false;
+    this._integrityFailed = false;
+    this._tamperCbs = [];
+    this._pauseCb = null;
+    this._started = false;
+    this._heartTimer = null;
+  }
+  get config() {
+    return this.sdk.config;
+  }
+  onTamper(cb) {
+    if (typeof cb === "function") this._tamperCbs.push(cb);
+  }
+  onPauseRequest(cb) {
+    this._pauseCb = cb;
+  }
+  fireTamper(info) {
+    info = info || {};
+    info.ts = Date.now();
+    if (this.config.tracking.enabled) this.sdk.track("tamper", info);
+    this._tamperCbs.forEach((c) => {
+      try {
+        c(info);
+      } catch (e) {
+        /* ignore */
+      }
+    });
+  }
+  // ---------- 域名
+  checkDomain() {
+    const dl = new DomainLock(this.config.domain);
+    this.domainResult = dl.inspect();
+    return this.domainResult;
+  }
+  enforceDomain(cb) {
+    const dl = new DomainLock(this.config.domain);
+    return dl.enforce(cb);
+  }
+  /** 检查 + 必要锁定，返回是否被锁定 */
+  guardDomain(cb) {
+    this.checkDomain();
+    if (this.domainResult && !this.domainResult.allowed) {
+      this.enforceDomain(cb);
+      return true;
+    }
+    return false;
+  }
+  // ---------- 配置完整性
+  computeIntegrityToken() {
+    const p = this.config.protect;
+    const critical = {
+      domain: this.config.domain.allowedHosts,
+      protectEnabled: p.enabled,
+      devtoolsAction: p.devtoolsAction,
+      save: this.config.save.guard
+    };
+    return djb2(JSON.stringify(critical) + SDK_SALT);
+  }
+  _verifyIntegrity() {
+    const p = this.config.protect;
+    if (!p || !p.integrity) return true;
+    const token = p.integrityToken;
+    if (!token) return true; // 没配 token 不强制
+    if (String(this.computeIntegrityToken()) !== String(token)) {
+      // 配置被篡改 → 强制基线保护，防止被轻易关掉
+      this._integrityFailed = true;
+      console.warn("[SDK·Protect] 配置完整性校验失败，已强制启用基线保护");
+      p.enabled = true;
+      if (this.config.domain) this.config.domain.enabled = true;
+      if (p.devtoolsAction === "off") p.devtoolsAction = "warn";
+      this.fireTamper({ type: "config-integrity" });
+      return false;
+    }
+    return true;
+  }
+  // ---------- 反调试 / 快捷键
+  start() {
+    if (this._started) return;
+    this._started = true;
+    if (this.config.protect.disableContextMenu || this.config.protect.disableDevtoolsShortcuts) {
+      this._disableShortcuts();
+    }
+    if (this.config.protect.devtoolsAction && this.config.protect.devtoolsAction !== "off") {
+      this._startDevtoolsWatch();
+    }
+    if (this.config.protect.heartbeatMs > 0) this._startHeartbeat();
+  }
+  _disableShortcuts() {
+    if (typeof document === "undefined") return;
+    document.addEventListener("contextmenu", (e) => {
+      if (this.config.protect.disableContextMenu) e.preventDefault();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!this.config.protect.disableDevtoolsShortcuts) return;
+      const k = (e.key || "").toLowerCase();
+      if (e.ctrlKey && e.shiftKey && (k === "i" || k === "j")) e.preventDefault();
+      else if (e.ctrlKey && k === "u") e.preventDefault();
+      else if (e.ctrlKey && k === "s") e.preventDefault();
+      else if (e.key === "F12") e.preventDefault();
+    });
+  }
+  _startDevtoolsWatch() {
+    if (typeof window === "undefined") return;
+    // 方法1：窗口内外尺寸差
+    const threshold = 160;
+    const onResize = () => {
+      const w = window.outerWidth - window.innerWidth;
+      const h = window.outerHeight - window.innerHeight;
+      if (w > threshold || h > threshold) this._onDevtools(true);
+      else if (this._devtoolsOpen) this._onDevtools(false);
+    };
+    window.addEventListener("resize", onResize);
+    // 方法2：debugger 陷阱（devtools 打开时会卡住，造成时间差）
+    const dbgCheck = () => {
+      if (this.config.protect.devtoolsTrap) {
+        const t0 = performance.now();
+        try {
+          (0, eval)("debugger");
+        } catch (e) {
+          /* ignore */
+        }
+        if (performance.now() - t0 > 100) this._onDevtools(true);
+      }
+      setTimeout(dbgCheck, 1500);
+    };
+    dbgCheck();
+  }
+  _onDevtools(open) {
+    if (this._devtoolsOpen === open) return;
+    this._devtoolsOpen = open;
+    if (!open) return;
+    this.fireTamper({ type: "devtools" });
+    const action = this.config.protect.devtoolsAction;
+    if (action === "pause" && this._pauseCb) this._pauseCb();
+    else if (action === "blur" && typeof window !== "undefined") window.blur();
+    else if (action === "redirect") this.guardDomain();
+    // 'warn' 仅上报
+  }
+  _startHeartbeat() {
+    if (typeof window === "undefined") return;
+    const ms = this.config.protect.heartbeatMs || 0;
+    if (ms <= 0) return;
+    this._heartTimer = setInterval(() => {
+      this.sdk.track("heartbeat", {
+        devtools: this._devtoolsOpen,
+        integrity: !this._integrityFailed,
+        host: location.host
+      });
+    }, ms);
+  }
+}
+
+/* ============================ 主 SDK ============================ */
+class GameSDKClass {
+  constructor() {
+    this.config = mergeDeep({}, DEFAULT_CONFIG);
+    this.ads = new AdManager(this);
+    this._tracker = new Tracker(this);
+    this.shield = new Shield(this);
+    this.protect = new Protector(this);
+    this._inited = false;
+  }
+
+  /** 初始化（合并 window.SDK_CONFIG 与传入覆盖项） */
+  init(overrides) {
+    if (this._inited) return this;
+    const base = typeof window !== "undefined" && window.SDK_CONFIG ? window.SDK_CONFIG : {};
+    this.config = mergeDeep({}, DEFAULT_CONFIG, base, overrides || {});
+    this.protect._verifyIntegrity();
+    if (this.config.protect.enabled) this.protect.start();
+    this.ads.init();
+    this._inited = true;
+    this.track("boot", { app: this.config.appId, ver: this.config.version });
+    return this;
+  }
+
+  /** 统一事件埋点 */
+  track(event, payload) {
+    return this._tracker.push(event, payload);
+  }
+  // 便捷埋点
+  trackLoad(p) {
+    return this.track("load", p);
+  }
+  trackStart(p) {
+    return this.track("start", p);
+  }
+  trackWin(p) {
+    return this.track("win", p);
+  }
+  trackFail(p) {
+    return this.track("fail", p);
+  }
+  trackRevive(p) {
+    return this.track("revive", p);
+  }
+  trackAd(p) {
+    return this.track("ad", p);
+  }
+  trackCustom(name, p) {
+    return this.track(name, p);
+  }
+}
+
+const GameSDK = new GameSDKClass();
+
+  root.GameSDK = GameSDK;
+  if (typeof module !== "undefined" && module.exports) module.exports = GameSDK;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+
+</script>
+  <!-- 线上托管 SDK（window.GameSDK / window.PipyGames）：仅生产 https 环境注入。
+       本地 localhost / file:// 调试使用上面的本地源码版，避免无意义的外网请求。 -->
+  <script>
+    (function () {
+      if (location.protocol !== "https:") { window.__pipySdkOffline = true; return; }
+      var s = document.createElement("script");
+      s.src = "https://pipygames.com/sdk/pipysdk.min.js";
+      s.crossOrigin = "anonymous";
+      s.async = true;
+      s.onerror = function () { window.__pipySdkOffline = true; };
+      document.head.appendChild(s);
+    })();
+  </script>
+
+  <script>
+(() => {
+  var __defProp = Object.defineProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+
+  // config/game.config.js
+  var GAME_CONFIG = {
+    /* ======================= 游戏身份 ======================= */
+    meta: {
+      id: "blush-nail-atelier",
+      title: "Blush Nail Atelier",
+      titleZh: "绯色美甲工坊",
+      version: "1.0.0",
+      tagline: "Shape, polish & jewel 50 signature sets",
+      taglineZh: "打磨、上色、镶饰，完成 50 套高定美甲",
+      brand: "PIPYGAMES.COM",
+      gameUrl: "https://pipygames.com/games/blush-nail-atelier",
+      shareHashtags: ["NailArt", "BlushNailAtelier", "PipyGames"]
+    },
+    /* 语言：'en' | 'zh'。默认英文；游戏内不渲染任何语言切换按钮。 */
+    lang: "en",
+    /* ======================= 三步 + 判定阈值 ======================= */
+    steps: {
+      order: ["file", "polish", "decor"],
+      dots: 3,
+      revealDelayMs: 620
+    },
+    judge: {
+      // 打磨：按住累积，松开暂停、不回退；进度 >= 1 进入下一步
+      fileProgressMax: 1,
+      fileDustPerTick: 3,
+      // 上色：网格采样覆盖率，达标即过关；色板选错只影响星级，不阻塞流程
+      polishGridCols: 16,
+      polishGridRows: 22,
+      polishCoverageTarget: 0.9,
+      polishBrushRadius: 30,
+      // 饰品：落点必须落在指甲路径内，放满 count 个后确认按钮点亮
+      decorInsideNailOnly: true,
+      decorMinSpacing: 16,
+      // 星级：综合「上色匹配 / 落点精度 / 打磨连贯」的准确度
+      starThresholds: [0.55, 0.78, 0.93]
+    },
+    /* ======================= 视觉配色 ======================= */
+    palette: {
+      blush: "#f6d9e4",
+      rose: "#e7a8c4",
+      deepRose: "#b8608c",
+      roseGold: "#d9a37a",
+      goldLight: "#f4dcb6",
+      pearl: "#fff8f4",
+      lilac: "#cdb4e8",
+      mauve: "#7b4a6b",
+      ink: "#4a2c40",
+      mint: "#bfe3d8",
+      sky: "#bcd8f2",
+      champagne: "#f0e2c8"
+    },
+    /* 甲型（全部由有机曲线路径绘制，不使用几何拼装） */
+    shapes: [
+      { id: "almond", en: "Almond", zh: "杏仁甲" },
+      { id: "stiletto", en: "Stiletto", zh: "尖形甲" },
+      { id: "coffin", en: "Coffin", zh: "棺形甲" },
+      { id: "oval", en: "Oval", zh: "椭圆甲" },
+      { id: "squoval", en: "Squoval", zh: "方圆形" },
+      { id: "ballerina", en: "Ballerina", zh: "芭蕾甲" }
+    ],
+    /* 底部饰品栏：12 个全新绘制的珠宝类目 */
+    decorCategories: [
+      { id: "pearls", en: "Pearl Cluster", zh: "珍珠簇", tint: "#fff4ee" },
+      { id: "ribbons", en: "Satin Bow", zh: "缎带结", tint: "#f3b9d0" },
+      { id: "roses", en: "Enamel Rose", zh: "珐琅玫瑰", tint: "#e89ab4" },
+      { id: "crystals", en: "Crystal Drop", zh: "水晶坠", tint: "#bfe6f2" },
+      { id: "moons", en: "Rose-Gold Moon", zh: "玫瑰金月", tint: "#e9c39c" },
+      { id: "chains", en: "Filigree Chain", zh: "花丝链", tint: "#e8d3a9" },
+      { id: "crowns", en: "Tiara Crest", zh: "冠冕纹", tint: "#f6dca8" },
+      { id: "hearts", en: "Gem Heart", zh: "心形宝石", tint: "#f19cb9" },
+      { id: "shells", en: "Mother of Pearl", zh: "贝母片", tint: "#e2dcf3" },
+      { id: "starbursts", en: "Star Spark", zh: "星芒", tint: "#fff0c9" },
+      { id: "goldleaf", en: "Gold Leaf", zh: "金箔", tint: "#e6bd76" },
+      { id: "cameo", en: "Cameo Jewel", zh: "浮雕宝石", tint: "#bdcfe8" }
+    ],
+    /* 甲油色板（关卡用色 + 色板随机干扰色） */
+    lacquers: [
+      "#f7dfe8",
+      "#f2c1d6",
+      "#e89ab7",
+      "#d97fa6",
+      "#c76a95",
+      "#f6e3c8",
+      "#efc9a4",
+      "#e8b48f",
+      "#d99a72",
+      "#c6815e",
+      "#e5d2f2",
+      "#cdb4e8",
+      "#b595da",
+      "#9a7ac7",
+      "#7f62b0",
+      "#cfe9e1",
+      "#a9d9ce",
+      "#83c6b9",
+      "#5fae9f",
+      "#438d80",
+      "#cbdff5",
+      "#a8c8ec",
+      "#82aede",
+      "#628fc6",
+      "#3f6fa8",
+      "#f3c9cd",
+      "#e89aa0",
+      "#d9737f",
+      "#b9546a",
+      "#8c3c56",
+      "#fff6f0",
+      "#f0e0d0",
+      "#d8b9b0",
+      "#a88288",
+      "#6b4a5c"
+    ],
+    /* ======================= 分享 ======================= */
+    share: {
+      defaultNickname: "Guest",
+      invitePhrase: "invites you to play Blush Nail Atelier",
+      invitePhraseZh: "邀请你来玩绯色美甲工坊",
+      cardWidth: 1200,
+      cardHeight: 675,
+      platforms: [
+        { id: "facebook", label: "Facebook", type: "web" },
+        { id: "x", label: "X", type: "web" },
+        { id: "reddit", label: "Reddit", type: "web" },
+        { id: "discord", label: "Discord", type: "web" },
+        { id: "whatsapp", label: "WhatsApp", type: "web" },
+        { id: "telegram", label: "Telegram", type: "web" },
+        { id: "linkedin", label: "LinkedIn", type: "web" },
+        { id: "youtube", label: "YouTube", type: "card" },
+        { id: "tiktok", label: "TikTok", type: "card" },
+        { id: "instagram", label: "Instagram", type: "card" }
+      ]
+    },
+    /* ======================= 首玩引导 ======================= */
+    guide: {
+      enabled: true,
+      storageKey: "bna_guide_done",
+      skipLabelKey: "guide_skip",
+      steps: ["file_hold", "polish_drag", "decor_place"],
+      replayButtonTopRight: true
+    },
+    /* ======================= 音频 ======================= */
+    audio: {
+      enabled: true,
+      master: 0.65,
+      sfx: 0.8,
+      music: 0.28,
+      files: {
+        click: "assets/audio/click.wav",
+        file: "assets/audio/filing.wav",
+        polish: "assets/audio/polish.wav",
+        place: "assets/audio/place.wav",
+        sparkle: "assets/audio/sparkle.wav",
+        win: "assets/audio/win.wav",
+        open: "assets/audio/open.wav"
+      }
+    },
+    /* ======================= 存档 ======================= */
+    save: {
+      key: "bna_save_v1",
+      version: 1
+    }
+  };
+
+  // src/core/sdk.js
+  var sdk_exports = {};
+  __export(sdk_exports, {
+    canShow: () => canShow,
+    cloudLoad: () => cloudLoad,
+    cloudSave: () => cloudSave,
+    default: () => sdk_default,
+    getSDK: () => getSDK,
+    guardDomain: () => guardDomain,
+    init: () => init,
+    isLocked: () => isLocked,
+    onAdEnd: () => onAdEnd,
+    onAdStart: () => onAdStart,
+    onLevelCleared: () => onLevelCleared,
+    showInterstitial: () => showInterstitial,
+    showRewarded: () => showRewarded,
+    track: () => track,
+    trackCustom: () => trackCustom,
+    trackLevelStart: () => trackLevelStart,
+    trackLevelWin: () => trackLevelWin
+  });
+
+  // config/domains.config.js
+  var DOMAIN_CONFIG = {
+    enabled: true,
+    allowedHosts: [
+      "localhost",
+      "127.0.0.1",
+      "::1",
+      "pipygames.com",
+      "www.pipygames.com"
+    ],
+    redirectUrl: "https://pipygames.com",
+    redirectDelayMs: 3e3,
+    // 本地双击 single.html（file://）调试放行
+    allowFileProtocol: true,
+    allowIframe: true,
+    debug: false
+  };
+
+  // config/ads.config.js
+  var ADS_CONFIG = {
+    enabled: false,
+    provider: "mock",
+    testMode: true,
+    global: {
+      pauseGameDuringAd: true,
+      muteAudioDuringAd: true,
+      fillTimeoutMs: 9e3,
+      simulateMs: 1300
+    },
+    placements: {
+      stageClear: { enabled: true, id: "blushnail_clear", everyN: 4 },
+      doubleStars: { enabled: true, id: "blushnail_double" },
+      unlockDecor: { enabled: true, id: "blushnail_unlock" },
+      revive: { enabled: false, id: "blushnail_revive" },
+      gameOver: { enabled: false, id: "blushnail_over" }
+    },
+    mockText: "A little sparkle break…",
+    mockTextZh: "稍等，珠光加载中…"
+  };
+
+  // src/core/sdk.js
+  var sdk = null;
+  var locked = false;
+  function init() {
+    const full = window.GameSDK;
+    const quick = window.PipyGames;
+    sdk = full && full.ads && typeof full.track === "function" ? full : quick && quick.ads ? quick : full || quick || null;
+    if (sdk && typeof sdk.init === "function") {
+      try {
+        sdk.init({ domain: DOMAIN_CONFIG, ads: ADS_CONFIG });
+      } catch (e) {
+        console.warn("[BNA] SDK.init 降级:", e);
+      }
+    }
+    if (sdk && sdk.protect && typeof sdk.protect.onPauseRequest === "function") {
+      try {
+        sdk.protect.onPauseRequest(() => window.dispatchEvent(new CustomEvent("bna:pause-request")));
+      } catch (e) {
+      }
+    }
+    return sdk;
+  }
+  function getSDK() {
+    return sdk;
+  }
+  function isAllowedHost() {
+    const proto = location.protocol;
+    if (proto === "file:" && DOMAIN_CONFIG.allowFileProtocol) return true;
+    const host = String(location.hostname || "").toLowerCase().replace(/\.$/, "");
+    return (DOMAIN_CONFIG.allowedHosts || []).some((p) => {
+      const pat = String(p).toLowerCase();
+      return host === pat || host.endsWith("." + pat);
+    });
+  }
+  function guardDomain(cb = {}) {
+    if (!DOMAIN_CONFIG.enabled) return false;
+    if (isAllowedHost()) {
+      if (sdk && sdk.protect && typeof sdk.protect.guardDomain === "function") {
+        try {
+          sdk.protect.guardDomain(cb);
+        } catch (e) {
+        }
+      }
+      return false;
+    }
+    locked = true;
+    const delay = DOMAIN_CONFIG.redirectDelayMs || 3e3;
+    if (cb.onLock) cb.onLock(delay);
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const left = Math.max(0, delay - (Date.now() - start));
+      if (cb.onTick) cb.onTick(left);
+      if (left <= 0) {
+        clearInterval(timer);
+        if (cb.onRedirect) cb.onRedirect(DOMAIN_CONFIG.redirectUrl);
+        try {
+          location.replace(DOMAIN_CONFIG.redirectUrl);
+        } catch (e) {
+          location.href = DOMAIN_CONFIG.redirectUrl;
+        }
+      }
+    }, 200);
+    return true;
+  }
+  function isLocked() {
+    return locked;
+  }
+  function track(event, payload = {}) {
+    try {
+      if (sdk && typeof sdk.track === "function") sdk.track(event, payload);
+    } catch (e) {
+    }
+  }
+  function trackCustom(name, payload = {}) {
+    try {
+      if (sdk && typeof sdk.trackCustom === "function") sdk.trackCustom(name, payload);
+    } catch (e) {
+    }
+  }
+  function trackLevelStart(level) {
+    track("start", { level, set: level });
+  }
+  function trackLevelWin(level, payload = {}) {
+    track("win", { level, set: level, ...payload });
+  }
+  function canShow(name) {
+    try {
+      return !!(sdk && sdk.ads && sdk.ads.canShow && sdk.ads.canShow(name));
+    } catch (e) {
+      return false;
+    }
+  }
+  async function showRewarded(name) {
+    if (!sdk || !sdk.ads || typeof sdk.ads.showRewarded !== "function") return true;
+    try {
+      const r = await Promise.race([
+        sdk.ads.showRewarded(name),
+        new Promise((res) => setTimeout(() => res(false), 9e3))
+      ]);
+      return r !== false;
+    } catch (e) {
+      return true;
+    }
+  }
+  async function showInterstitial(name, ctx2 = {}) {
+    if (!sdk || !sdk.ads || typeof sdk.ads.showInterstitial !== "function") return false;
+    try {
+      return await Promise.race([
+        sdk.ads.showInterstitial(name, ctx2),
+        new Promise((res) => setTimeout(() => res(false), 3500))
+      ]);
+    } catch (e) {
+      return false;
+    }
+  }
+  function onAdStart(fn) {
+    try {
+      if (sdk && sdk.ads) sdk.ads.onAdStart = fn;
+    } catch (e) {
+    }
+  }
+  function onAdEnd(fn) {
+    try {
+      if (sdk && sdk.ads) sdk.ads.onAdEnd = fn;
+    } catch (e) {
+    }
+  }
+  function onLevelCleared() {
+    try {
+      if (sdk && sdk.ads && sdk.ads.onLevelCleared) sdk.ads.onLevelCleared();
+    } catch (e) {
+    }
+  }
+  function cloudSave(key, value) {
+    try {
+      if (sdk && sdk.save && typeof sdk.save.set === "function") return sdk.save.set(key, value);
+    } catch (e) {
+    }
+    return null;
+  }
+  function cloudLoad(key) {
+    try {
+      if (sdk && sdk.save && typeof sdk.save.get === "function") return sdk.save.get(key);
+    } catch (e) {
+    }
+    return null;
+  }
+  var sdk_default = {
+    init,
+    getSDK,
+    guardDomain,
+    isLocked,
+    track,
+    trackCustom,
+    trackLevelStart,
+    trackLevelWin,
+    canShow,
+    showRewarded,
+    showInterstitial,
+    onAdStart,
+    onAdEnd,
+    onLevelCleared,
+    cloudSave,
+    cloudLoad
+  };
+
+  // src/core/audio.js
+  var audio_exports = {};
+  __export(audio_exports, {
+    default: () => audio_default,
+    init: () => init2,
+    isMuted: () => isMuted,
+    play: () => play,
+    setMuted: () => setMuted,
+    startLoop: () => startLoop,
+    stop: () => stop,
+    stopAll: () => stopAll,
+    unlock: () => unlock
+  });
+  var CFG = GAME_CONFIG.audio;
+  var pool = {};
+  var muted = false;
+  var unlocked = false;
+  function init2() {
+    if (!CFG.enabled) return;
+    Object.entries(CFG.files).forEach(([id, src]) => {
+      const a = new Audio(src);
+      a.preload = "auto";
+      a.volume = (CFG.master || 1) * (CFG.sfx || 1);
+      pool[id] = a;
+    });
+  }
+  function unlock() {
+    if (unlocked || !CFG.enabled) return;
+    unlocked = true;
+    Object.values(pool).forEach((a) => {
+      try {
+        a.load();
+      } catch (e) {
+      }
+    });
+  }
+  function play(id, loop2 = false, volume = 1) {
+    if (!CFG.enabled || muted) return null;
+    const a = pool[id];
+    if (!a) return null;
+    try {
+      if (loop2 && a.loop) return a;
+      a.loop = loop2;
+      a.volume = Math.max(0, Math.min(1, (CFG.master || 1) * (CFG.sfx || 1) * volume));
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {
+      });
+      return a;
+    } catch (e) {
+      return null;
+    }
+  }
+  function startLoop(id) {
+    const a = play(id, true, 0.55);
+    return a;
+  }
+  function stop(id) {
+    const a = pool[id];
+    if (!a) return;
+    try {
+      a.pause();
+      a.currentTime = 0;
+      a.loop = false;
+    } catch (e) {
+    }
+  }
+  function stopAll() {
+    Object.keys(pool).forEach(stop);
+  }
+  function setMuted(v) {
+    muted = !!v;
+    if (muted) stopAll();
+  }
+  function isMuted() {
+    return muted;
+  }
+  var audio_default = { init: init2, unlock, play, startLoop, stop, stopAll, setMuted, isMuted };
+
+  // src/game/state.js
+  var state_exports = {};
+  __export(state_exports, {
+    PHASE: () => PHASE,
+    STEP: () => STEP,
+    canConfirm: () => canConfirm,
+    canPlaceJewel: () => canPlaceJewel,
+    completeStep: () => completeStep,
+    default: () => state_default,
+    doubleStars: () => doubleStars,
+    emit: () => emit,
+    finishLevel: () => finishLevel,
+    goMenu: () => goMenu,
+    init: () => init3,
+    nextLevel: () => nextLevel,
+    off: () => off,
+    on: () => on,
+    paintAt: () => paintAt,
+    placeJewel: () => placeJewel,
+    restartLevel: () => restartLevel,
+    selectTray: () => selectTray,
+    setGuide: () => setGuide,
+    setHolding: () => setHolding,
+    setPhase: () => setPhase,
+    setPolishColor: () => setPolishColor,
+    startLevel: () => startLevel,
+    state: () => state,
+    tick: () => tick,
+    toNailLocal: () => toNailLocal
+  });
+
+  // config/levels.js
+  var CHAPTERS = [
+    { id: 1, en: "Pearl Beginnings", zh: "珍珠序曲", from: 1, to: 10 },
+    { id: 2, en: "Rose Gold Studio", zh: "玫瑰金工坊", from: 11, to: 20 },
+    { id: 3, en: "Velvet Twilight", zh: "天鹅绒暮色", from: 21, to: 30 },
+    { id: 4, en: "Crystal Soirée", zh: "水晶晚宴", from: 31, to: 40 },
+    { id: 5, en: "Atelier Royale", zh: "皇家高定", from: 41, to: 50 }
+  ];
+  var RAW = [
+    ["Pearl Whisper", "珍珠低语", "almond", "#f7dfe8", "Pearl Blush", "珠光腮红", "pearls", 2, 2400, 32, "#e9b7cd"],
+    ["First Bloom", "初绽", "oval", "#f2c1d6", "Rose Milk", "玫瑰牛奶", "roses", 2, 2460, 32, "#df9fbb"],
+    ["Silk Ribbon", "丝带序曲", "squoval", "#fff6f0", "Ivory Silk", "象牙绸", "ribbons", 2, 2520, 31, "#eec3d6"],
+    ["Dew Drop", "晨露", "almond", "#cfe9e1", "Mint Dew", "薄荷晨露", "crystals", 2, 2580, 31, "#a9d9ce"],
+    ["Soft Moon", "柔月", "oval", "#f6e3c8", "Champagne Veil", "香槟薄纱", "moons", 2, 2640, 31, "#e8c39c"],
+    ["Petal Kiss", "花瓣轻吻", "coffin", "#f3c9cd", "Petal Pink", "花瓣粉", "hearts", 2, 2700, 30, "#e89aa0"],
+    ["Sea Whisper", "海贝私语", "squoval", "#e5d2f2", "Shell Lilac", "贝母紫", "shells", 2, 2760, 30, "#cdb4e8"],
+    ["Little Star", "小星芒", "stiletto", "#cbdff5", "Sky Glaze", "晴空釉", "starbursts", 2, 2820, 30, "#a8c8ec"],
+    ["Gold Thread", "金丝", "almond", "#f0e0d0", "Gilded Lace", "鎏金蕾丝", "chains", 3, 2860, 29, "#d9a37a"],
+    ["Tiara Debut", "冠冕初现", "ballerina", "#f6e3c8", "Crown Cream", "冠冕奶油", "crowns", 3, 2900, 29, "#e6bd76"],
+    ["Rose Gold Hour", "玫瑰金时刻", "coffin", "#efc9a4", "Rose Gold", "玫瑰金", "moons", 3, 2940, 29, "#d9a37a"],
+    ["Velvet Bow", "天鹅绒结", "oval", "#e89ab7", "Velvet Rose", "天鹅绒玫瑰", "ribbons", 3, 2980, 28, "#c76a95"],
+    ["Cameo Portrait", "浮雕肖像", "almond", "#d8b9b0", "Antique Cameo", "复古浮雕", "cameo", 3, 3020, 28, "#a88288"],
+    ["Petal Shower", "花雨", "stiletto", "#f2c1d6", "Blossom Glaze", "繁花釉", "roses", 3, 3060, 28, "#e89ab7"],
+    ["Foil Gleam", "金箔微光", "squoval", "#e8b48f", "Apricot Foil", "杏金箔", "goldleaf", 3, 3100, 28, "#e6bd76"],
+    ["Ocean Pearl", "海洋珍珠", "ballerina", "#a9d9ce", "Sea Pearl", "海之珠", "pearls", 3, 3140, 27, "#83c6b9"],
+    ["Heart facets", "心之切面", "oval", "#e89aa0", "Gem Rose", "宝石蔷薇", "hearts", 3, 3180, 27, "#d9737f"],
+    ["Chain Reaction", "链之回响", "coffin", "#cdb4e8", "Lilac Links", "紫丁香链", "chains", 3, 3220, 27, "#b595da"],
+    ["Frost Crystal", "霜晶", "stiletto", "#a8c8ec", "Frost Blue", "霜蓝", "crystals", 3, 3260, 27, "#82aede"],
+    ["Studio Finale", "工坊终章", "almond", "#d97fa6", "Studio Rouge", "工坊红", "ribbons", 3, 3300, 26, "#c76a95"],
+    ["Dusk Velvet", "暮色天鹅绒", "ballerina", "#9a7ac7", "Dusk Violet", "暮紫", "cameo", 4, 3340, 26, "#7f62b0"],
+    ["Midnight Pearl", "午夜珍珠", "coffin", "#6b4a5c", "Noir Pearl", "夜色珠", "pearls", 4, 3380, 26, "#8c3c56"],
+    ["Moonlit Rose", "月光玫瑰", "stiletto", "#b595da", "Moon Rose", "月玫瑰", "roses", 4, 3420, 26, "#9a7ac7"],
+    ["Twilight Chain", "暮光链", "oval", "#628fc6", "Blue Hour", "蓝调时刻", "chains", 4, 3460, 25, "#3f6fa8"],
+    ["Ember Foil", "余烬金箔", "squoval", "#d99a72", "Ember Gold", "余烬金", "goldleaf", 4, 3500, 25, "#c6815e"],
+    ["Shadow Heart", "影之心", "almond", "#b9546a", "Garnet Heart", "石榴心", "hearts", 4, 3540, 25, "#8c3c56"],
+    ["Noir Crystal", "夜晶", "coffin", "#5fae9f", "Deep Jade", "深玉", "crystals", 4, 3580, 25, "#438d80"],
+    ["Silver Moon", "银月", "stiletto", "#d8b9b0", "Silver Dust", "银尘", "moons", 4, 3620, 24, "#a88288"],
+    ["Night Bloom", "夜之花", "ballerina", "#7f62b0", "Night Bloom", "夜绽", "roses", 4, 3660, 24, "#9a7ac7"],
+    ["Velvet Crown", "天鹅绒冠", "oval", "#8c3c56", "Velvet Tiara", "绒冠", "crowns", 4, 3700, 24, "#b9546a"],
+    ["Crystal Toast", "水晶祝酒", "coffin", "#fff6f0", "Crystal Cream", "水晶奶油", "crystals", 4, 3720, 24, "#e9c39c"],
+    ["Soirée Pearl", "晚宴珍珠", "stiletto", "#f0e2c8", "Ball Pearl", "舞会珠", "pearls", 4, 3740, 23, "#d9a37a"],
+    ["Gilded Petal", "鎏金花瓣", "almond", "#e6bd76", "Gilded Rose", "鎏金玫瑰", "goldleaf", 4, 3760, 23, "#e8b48f"],
+    ["Sapphire Bow", "蓝宝石结", "ballerina", "#82aede", "Sapphire Silk", "蓝宝绸", "ribbons", 4, 3780, 23, "#628fc6"],
+    ["Chandelier", "枝形吊灯", "oval", "#f4dcb6", "Chandelier Glow", "吊灯暖光", "starbursts", 5, 3800, 23, "#e6bd76"],
+    ["Opal Shell", "欧泊贝母", "squoval", "#e2dcf3", "Opal Veil", "欧泊纱", "shells", 5, 3820, 22, "#b595da"],
+    ["Emerald Crest", "翡翠冠饰", "coffin", "#83c6b9", "Emerald Crest", "翡翠纹", "crowns", 5, 3840, 22, "#5fae9f"],
+    ["Rose Quartz", "芙蓉石", "stiletto", "#f19cb9", "Rose Quartz", "芙蓉晶", "hearts", 5, 3860, 22, "#d97fa6"],
+    ["Filigree Waltz", "花丝圆舞", "almond", "#e8d3a9", "Filigree Gold", "花丝金", "chains", 5, 3880, 22, "#d9a37a"],
+    ["Soirée Finale", "晚宴终曲", "ballerina", "#c76a95", "Grand Rouge", "盛装红", "cameo", 5, 3900, 21, "#b8608c"],
+    ["Royal Pearls", "皇家珍珠", "stiletto", "#fff8f4", "Royal Ivory", "皇家象牙", "pearls", 5, 3920, 21, "#e9c39c"],
+    ["Crown Jewel", "冠冕宝石", "coffin", "#b595da", "Amethyst Crown", "紫晶冠", "crowns", 5, 3940, 21, "#7f62b0"],
+    ["Imperial Rose", "御庭玫瑰", "oval", "#d9737f", "Imperial Rose", "御庭红", "roses", 5, 3960, 21, "#b9546a"],
+    ["Celestial", "星辰之上", "ballerina", "#a8c8ec", "Celestial Blue", "星穹蓝", "starbursts", 5, 3980, 20, "#628fc6"],
+    ["Gold Leaf Opera", "金箔歌剧", "almond", "#e6bd76", "Opera Gold", "歌剧金", "goldleaf", 6, 4e3, 20, "#c6815e"],
+    ["Diamond Rain", "钻雨", "squoval", "#cbdff5", "Diamond Rain", "碎钻雨", "crystals", 6, 4020, 20, "#82aede"],
+    ["Moon Goddess", "月之女神", "stiletto", "#cdb4e8", "Luna Veil", "月神纱", "moons", 6, 4040, 20, "#9a7ac7"],
+    ["Satin Dynasty", "绸缎王朝", "coffin", "#f2c1d6", "Dynasty Satin", "王朝绸", "ribbons", 6, 4060, 20, "#c76a95"],
+    ["Atelier Secret", "工坊秘藏", "oval", "#a9d9ce", "Secret Jade", "秘玉", "cameo", 6, 4080, 19, "#438d80"],
+    ["Blush Signature", "绯色典藏", "ballerina", "#e7a8c4", "Blush Signature", "绯色印记", "pearls", 6, 4200, 19, "#b8608c"]
+  ];
+  var LEVELS = RAW.map((r, i) => {
+    const ch = CHAPTERS[Math.floor(i / 10)];
+    return {
+      id: i + 1,
+      chapter: ch.id,
+      chapterEn: ch.en,
+      chapterZh: ch.zh,
+      nameEn: r[0],
+      nameZh: r[1],
+      shape: r[2],
+      polish: r[3],
+      polishEn: r[4],
+      polishZh: r[5],
+      decor: r[6],
+      decorCount: r[7],
+      fileMs: r[8],
+      brushRadius: r[9],
+      accent: r[10]
+    };
+  });
+  var LEVEL_COUNT = LEVELS.length;
+  function getLevel(id) {
+    return LEVELS[Math.max(0, Math.min(LEVELS.length - 1, id - 1))];
+  }
+
+  // src/art/decor.js
+  var SEED = 0;
+  function uid() {
+    return "bna" + ++SEED;
+  }
+  function defs(u, tint) {
+    return `
+  <defs>
+    <linearGradient id="${u}-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1d2"/><stop offset=".28" stop-color="#e8c79b"/>
+      <stop offset=".55" stop-color="#c08a5f"/><stop offset=".78" stop-color="#f6ddb4"/>
+      <stop offset="1" stop-color="#9c6844"/>
+    </linearGradient>
+    <radialGradient id="${u}-pearl" cx=".34" cy=".28" r=".78">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#fff6f0"/>
+      <stop offset=".72" stop-color="#f0dfe0"/><stop offset="1" stop-color="#cfb2bd"/>
+    </radialGradient>
+    <radialGradient id="${u}-gem" cx=".32" cy=".24" r=".82">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="${tint || "#f8d5e6"}"/>
+      <stop offset=".62" stop-color="#d99ab7"/><stop offset="1" stop-color="#8c486e"/>
+    </radialGradient>
+    <linearGradient id="${u}-silk" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="${tint || "#f3b9d0"}" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#b8608c" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="${u}-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="${u}-sh" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#6b324f" flood-opacity=".42"/>
+    </filter>
+    <filter id="${u}-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>`;
+  }
+  function glint(d, w = 2.6, o = 0.85) {
+    return `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+  }
+  var DRAW = {
+    pearls: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M26,72 C36,86 66,86 78,68" fill="none" stroke="url(#${u}-metal)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M24,70 C28,84 40,88 48,78 C40,80 32,76 30,66 Z" fill="url(#${u}-metal)"/>
+      <path d="M76,68 C72,82 60,86 52,76 C60,78 68,74 70,64 Z" fill="url(#${u}-metal)"/>
+      <path d="M24,52 C20,38 28,26 40,26 C52,26 60,36 58,48 C56,62 44,68 34,64 C28,62 25,58 24,52 Z" fill="url(#${u}-pearl)"/>
+      <path d="M46,40 C44,28 54,18 66,20 C78,22 84,34 80,46 C76,58 62,62 54,56 C48,52 47,46 46,40 Z" fill="url(#${u}-pearl)"/>
+      <path d="M56,68 C54,58 62,50 72,52 C82,54 86,64 82,72 C78,80 66,82 60,76 Z" fill="url(#${u}-pearl)"/>
+      ${glint("M31,36 C27,42 28,50 32,54")}
+      ${glint("M54,30 C50,35 51,42 55,46")}
+      ${glint("M64,60 C61,64 62,69 66,72", 1.8)}
+    </g>`,
+    ribbons: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M48,50 C32,30 12,28 12,44 C12,58 30,64 48,58 Z" fill="url(#${u}-silk)"/>
+      <path d="M52,50 C68,30 88,28 88,44 C88,58 70,64 52,58 Z" fill="url(#${u}-silk)"/>
+      <path d="M46,56 C36,70 26,80 16,88 C28,90 40,84 52,64 Z" fill="url(#${u}-silk)"/>
+      <path d="M54,56 C64,70 74,80 84,88 C72,90 60,84 48,64 Z" fill="url(#${u}-silk)"/>
+      <path d="M42,42 C42,34 58,34 58,42 C63,50 58,62 50,62 C42,62 37,50 42,42 Z" fill="url(#${u}-gem)"/>
+      <path d="M20,42 C30,40 38,48 46,54" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M80,42 C70,40 62,48 54,54" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+      ${glint("M45,40 C44,46 46,52 50,55", 2)}
+      <path d="M30,74 C26,80 22,84 18,86" fill="none" stroke="url(#${u}-metal)" stroke-width="2" stroke-linecap="round"/>
+    </g>`,
+    roses: (u) => `
+    <g filter="url(#${u}-sh)">
+      ${[0, 72, 144, 216, 288].map((a) => `
+        <g transform="rotate(${a} 50 50)">
+          <path d="M50,50 C32,48 24,32 34,22 C46,12 62,18 62,32 C62,42 58,48 50,50 Z" fill="url(#${u}-silk)"/>
+          <path d="M38,26 C46,22 54,26 56,34" fill="none" stroke="#fff7fa" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+        </g>`).join("")}
+      <path d="M50,50 C40,48 38,38 46,34 C54,30 62,38 58,46 C56,50 53,51 50,50 Z" fill="url(#${u}-gem)"/>
+      <path d="M46,42 C50,38 54,40 55,44" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50,84 C48,72 50,66 50,60" fill="none" stroke="url(#${u}-metal)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50,72 C58,66 66,68 70,74 C62,78 54,78 50,72 Z" fill="url(#${u}-metal)"/>
+    </g>`,
+    crystals: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M50,10 C57,10 68,22 76,32 C83,41 78,60 67,76 C59,88 41,88 33,76 C22,60 17,41 24,32 C32,22 43,10 50,10 Z" fill="url(#${u}-gem)"/>
+      <path d="M24,34 C38,30 62,30 76,34" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="2.2"/>
+      <path d="M33,76 C40,52 44,36 50,10 C56,36 60,52 67,76" fill="none" stroke="#ffffff" stroke-opacity=".36" stroke-width="1.8"/>
+      <path d="M24,34 C32,44 38,52 42,60 C46,52 48,42 50,10 C42,22 32,28 24,34 Z" fill="#ffffff" fill-opacity=".22"/>
+      ${glint("M35,30 C40,24 44,20 47,16", 2.6)}
+      <path d="M50,8 C46,4 54,2 50,8 Z" fill="#ffffff" fill-opacity=".8"/>
+    </g>`,
+    moons: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M64,12 C42,16 26,34 28,56 C30,78 48,90 68,88 C54,80 46,66 48,50 C50,34 56,20 64,12 Z" fill="url(#${u}-metal)"/>
+      <path d="M60,18 C44,24 34,38 34,54 C34,70 44,82 60,86 C50,76 46,64 48,50 C50,36 54,26 60,18 Z" fill="url(#${u}-sheen)" fill-opacity=".55"/>
+      <path d="M76,20 C78,28 82,32 88,34 C82,36 78,40 76,48 C74,40 70,36 64,34 C70,32 74,28 76,20 Z" fill="url(#${u}-pearl)"/>
+      <path d="M82,58 C83,62 85,64 88,65 C85,66 83,68 82,72 C81,68 79,66 76,65 C79,64 81,62 82,58 Z" fill="url(#${u}-pearl)"/>
+      ${glint("M40,38 C36,46 36,56 40,64", 2)}
+    </g>`,
+    chains: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M18,64 C18,46 34,34 48,42 C60,49 56,64 44,66 C34,68 30,58 36,52 C41,47 48,50 48,56"
+            fill="none" stroke="url(#${u}-metal)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M82,36 C82,54 66,66 52,58 C40,51 44,36 56,34 C66,32 70,42 64,48 C59,53 52,50 52,44"
+            fill="none" stroke="url(#${u}-metal)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M28,30 C24,24 28,16 36,16 C43,16 47,22 44,28 C41,34 32,35 28,30 Z" fill="url(#${u}-pearl)"/>
+      <path d="M72,70 C68,76 72,84 80,84 C87,84 91,78 88,72 C85,66 76,65 72,70 Z" fill="url(#${u}-gem)"/>
+      <path d="M48,76 C44,82 48,90 54,90 C60,90 63,85 61,80" fill="none" stroke="url(#${u}-metal)" stroke-width="3.5" stroke-linecap="round"/>
+      ${glint("M22,56 C22,48 26,42 32,40", 1.8)}
+    </g>`,
+    crowns: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M16,66 C20,48 28,32 34,42 C40,20 50,18 50,38 C56,18 66,20 70,42 C76,32 84,48 86,66 C72,74 30,74 16,66 Z" fill="url(#${u}-metal)"/>
+      <path d="M16,66 C34,72 68,72 86,66 L84,76 C68,82 34,82 18,76 Z" fill="url(#${u}-metal)"/>
+      <path d="M34,42 C40,32 46,32 50,38 C56,32 62,32 66,42 C58,48 42,48 34,42 Z" fill="#ffffff" fill-opacity=".28"/>
+      <path d="M50,56 C45,52 45,45 50,42 C55,45 55,52 50,56 Z" fill="url(#${u}-gem)"/>
+      <path d="M34,20 C30,14 38,10 40,16 C42,22 36,25 34,20 Z" fill="url(#${u}-pearl)"/>
+      <path d="M66,20 C62,14 70,10 72,16 C74,22 68,25 66,20 Z" fill="url(#${u}-pearl)"/>
+      ${glint("M24,60 C26,52 30,46 33,46", 2)}
+    </g>`,
+    hearts: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M50,88 C30,72 14,56 16,38 C18,22 36,18 50,34 C64,18 82,22 84,38 C86,56 70,72 50,88 Z" fill="url(#${u}-gem)"/>
+      <path d="M16,38 C34,34 66,34 84,38" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M50,34 C42,46 40,62 50,88 C60,62 58,46 50,34 Z" fill="#ffffff" fill-opacity=".18"/>
+      <path d="M22,36 C24,28 32,24 40,28 C34,30 28,34 26,42 Z" fill="#ffffff" fill-opacity=".4"/>
+      ${glint("M26,40 C26,32 32,28 38,28", 2.6)}
+      <path d="M50,14 C46,10 54,8 50,14 Z" fill="#ffffff" fill-opacity=".7"/>
+    </g>`,
+    shells: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M50,86 C24,80 12,54 20,28 C34,34 42,26 50,14 C58,26 66,34 80,28 C88,54 76,80 50,86 Z" fill="url(#${u}-pearl)"/>
+      <path d="M50,84 C46,64 44,44 50,14" fill="none" stroke="#c9a9bd" stroke-opacity=".55" stroke-width="1.6"/>
+      <path d="M50,84 C38,66 30,48 26,32" fill="none" stroke="#c9a9bd" stroke-opacity=".45" stroke-width="1.4"/>
+      <path d="M50,84 C62,66 70,48 74,32" fill="none" stroke="#c9a9bd" stroke-opacity=".45" stroke-width="1.4"/>
+      <path d="M50,84 C30,72 22,58 20,44" fill="none" stroke="#c9a9bd" stroke-opacity=".35" stroke-width="1.2"/>
+      <path d="M50,84 C70,72 78,58 80,44" fill="none" stroke="#c9a9bd" stroke-opacity=".35" stroke-width="1.2"/>
+      <path d="M22,30 C34,36 42,30 50,18 C58,30 66,36 78,30" fill="none" stroke="url(#${u}-metal)" stroke-width="2.4"/>
+      ${glint("M32,40 C30,52 34,64 42,72", 2.4)}
+    </g>`,
+    starbursts: (u) => `
+    <g filter="url(#${u}-glow)">
+      <path d="M50,6 C54,28 58,34 78,20 C70,40 70,46 94,50 C70,54 70,60 78,80 C58,66 54,72 50,94 C46,72 42,66 22,80 C30,60 30,54 6,50 C30,46 30,40 22,20 C42,34 46,28 50,6 Z" fill="url(#${u}-metal)"/>
+      <path d="M50,24 C52,40 54,44 68,34 C60,48 60,50 76,50 C60,52 60,54 68,68 C54,60 52,62 50,78 C48,62 46,60 32,68 C40,54 40,52 24,50 C40,48 40,46 32,34 C46,44 48,40 50,24 Z" fill="url(#${u}-pearl)"/>
+      <path d="M50,42 C48,46 48,48 50,50 C52,48 52,46 50,42 Z" fill="#ffffff"/>
+      ${glint("M44,32 C46,38 46,42 44,46", 1.6)}
+    </g>`,
+    goldleaf: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M26,24 C42,12 62,18 70,30 C82,42 78,62 64,72 C50,82 30,78 24,62 C18,48 16,32 26,24 Z" fill="url(#${u}-metal)"/>
+      <path d="M30,28 C44,22 58,26 64,36 C70,46 66,58 58,66 C46,74 34,68 30,58 C26,48 24,34 30,28 Z" fill="url(#${u}-sheen)" fill-opacity=".5"/>
+      <path d="M34,32 C42,44 48,54 58,66" fill="none" stroke="#fff5d8" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M40,26 C44,38 52,48 64,54" fill="none" stroke="#8a5a38" stroke-opacity=".4" stroke-width="1.4"/>
+      <path d="M22,70 C18,76 20,84 26,88" fill="none" stroke="url(#${u}-metal)" stroke-width="3" stroke-linecap="round"/>
+      ${glint("M32,34 C30,42 32,50 36,56", 2.2)}
+    </g>`,
+    cameo: (u) => `
+    <g filter="url(#${u}-sh)">
+      <path d="M50,10 C76,10 90,28 90,50 C90,72 76,90 50,90 C24,90 10,72 10,50 C10,28 24,10 50,10 Z" fill="url(#${u}-metal)"/>
+      <path d="M50,17 C72,17 83,30 83,50 C83,70 72,83 50,83 C28,83 17,70 17,50 C17,30 28,17 50,17 Z" fill="url(#${u}-pearl)"/>
+      <path d="M43,72 C35,66 33,57 36,48 C39,39 47,35 54,38 C58,31 68,33 68,43 C68,49 64,52 61,54 C63,60 59,67 53,69 L53,74 Z" fill="#b98aa2" fill-opacity=".82"/>
+      <path d="M40,48 C43,40 51,38 56,42" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M22,34 C28,24 38,20 48,20" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50,86 C40,86 32,82 26,76" fill="none" stroke="url(#${u}-metal)" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`
+  };
+  function decorInner(id, u) {
+    return (DRAW[id] || DRAW.pearls)(u);
+  }
+  function decorSVG(id, size = 76, tint) {
+    const u = uid();
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" class="jewel-svg" aria-hidden="true">
+    ${defs(u, tint)}${decorInner(id, u)}
+  </svg>`;
+  }
+  var ICON_PATHS = {
+    check: `<path d="M26,52 C34,58 40,66 46,74 C58,58 68,42 76,28" fill="none" stroke="url(#U-metal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    star: `<path d="M50,14 C55,36 60,40 82,42 C64,50 60,56 62,80 C52,64 46,62 24,72 C36,54 36,48 28,28 C42,38 46,36 50,14 Z" fill="url(#U-metal)"/>`,
+    share: `<path d="M34,52 C46,46 58,38 70,26 M58,26 L72,24 L70,38" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M26,44 C26,34 34,28 44,28 L44,74 C34,74 26,68 26,58 Z" fill="none" stroke="url(#U-metal)" stroke-width="6"/><path d="M62,34 C70,32 76,38 76,50 C76,62 70,68 62,66" fill="none" stroke="url(#U-metal)" stroke-width="6"/>`,
+    guide: `<path d="M34,34 C34,22 44,16 52,16 C62,16 70,24 70,34 C70,44 62,48 58,56 C56,62 56,66 56,70 L46,70 C46,62 46,60 48,54 C50,48 42,46 38,42 C35,39 34,37 34,34 Z" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M51,84 C47,84 45,81 45,78 C45,75 47,73 51,73 C55,73 57,75 57,78 C57,81 55,84 51,84 Z" fill="url(#U-metal)"/>`,
+    home: `<path d="M20,50 C34,38 44,28 50,20 C56,28 66,38 80,50" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M28,48 L28,78 C42,82 58,82 72,78 L72,48" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linejoin="round"/>`,
+    restart: `<path d="M74,42 C70,28 58,20 44,22 C30,24 20,36 22,50" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M74,26 L76,44 L58,44 Z" fill="url(#U-metal)"/><path d="M26,58 C30,72 42,80 56,78 C70,76 80,64 78,50" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M26,74 L24,56 L42,56 Z" fill="url(#U-metal)"/>`,
+    lock: `<path d="M34,48 L34,38 C34,26 42,18 50,18 C58,18 66,26 66,38 L66,48" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M28,48 C28,42 38,40 50,40 C62,40 72,42 72,48 L72,76 C72,82 62,84 50,84 C38,84 28,82 28,76 Z" fill="url(#U-metal)"/>`,
+    chevron: `<path d="M36,30 C44,26 58,44 66,50 C58,56 44,74 36,70" fill="none" stroke="url(#U-metal)" stroke-width="8" stroke-linecap="round"/>`,
+    close: `<path d="M30,30 C40,40 60,60 70,70 M70,30 C60,40 40,60 30,70" fill="none" stroke="url(#U-metal)" stroke-width="8" stroke-linecap="round"/>`,
+    sound: `<path d="M24,42 C30,38 36,38 42,42 C48,46 52,46 56,40 L56,64 C52,58 48,58 42,62 C36,66 30,66 24,62 Z" fill="url(#U-metal)"/><path d="M66,36 C74,44 74,60 66,68" fill="none" stroke="url(#U-metal)" stroke-width="6" stroke-linecap="round"/>`,
+    link: `<path d="M42,58 C36,64 36,72 42,78 C48,84 56,84 62,78 L72,68 C78,62 78,54 72,48" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/><path d="M58,42 C64,36 64,28 58,22 C52,16 44,16 38,22 L28,32 C22,38 22,46 28,52" fill="none" stroke="url(#U-metal)" stroke-width="7" stroke-linecap="round"/>`,
+    gift: `<path d="M24,44 C24,38 34,36 50,36 C66,36 76,38 76,44 L76,78 C62,82 38,82 24,78 Z" fill="url(#U-metal)"/><path d="M50,36 L50,80" fill="none" stroke="#fff3dc" stroke-width="5"/><path d="M50,36 C40,22 26,22 28,32 C30,40 42,38 50,36 C58,22 72,22 70,32 C68,40 56,38 50,36 Z" fill="url(#U-gem)"/>`
+  };
+  function iconSVG(name, size = 30) {
+    const u = uid();
+    let d = defs(u, "#f0c6dc").replace(/U-/g, `${u}-`);
+    const body = (ICON_PATHS[name] || ICON_PATHS.check).replace(/U-/g, `${u}-`);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${d}${body}</svg>`;
+  }
+  function trayIconSVG(cat, size = 74, active = false) {
+    const u = uid();
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" class="tray-medal ${active ? "is-active" : ""}" aria-hidden="true">
+    ${defs(u, cat.tint)}
+    <path d="M50,3 C76,3 97,24 97,50 C97,76 76,97 50,97 C24,97 3,76 3,50 C3,24 24,3 50,3 Z" fill="url(#${u}-silk)" filter="url(#${u}-sh)"/>
+    <path d="M50,8 C73,8 92,27 92,50 C92,73 73,92 50,92 C27,92 8,73 8,50 C8,27 27,8 50,8 Z" fill="none" stroke="url(#${u}-metal)" stroke-width="3.4"/>
+    <path d="M50,13 C70,13 87,30 87,50 C87,70 70,87 50,87 C30,87 13,70 13,50 C13,30 30,13 50,13 Z" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M22,34 C28,22 38,16 50,16" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78,66 C72,78 62,84 50,84" fill="none" stroke="#7b4a6b" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/>
+    <g transform="translate(11,11) scale(0.78)">${decorInner(cat.id, u)}</g>
+  </svg>`;
+  }
+
+  // src/art/art.js
+  var VB_W = 1280;
+  var VB_H = 720;
+  var NAIL_ORIGIN = { x: 540, y: 110, rot: -22, cx: 100, cy: 210 };
+  var FILE_TOOL_ORIGIN = { x: 820, y: 50, rot: 8 };
+  function shade(hex, amt) {
+    const h = String(hex || "#e7a8c4").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+    let r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+    if (amt >= 0) {
+      r += (255 - r) * amt;
+      g += (255 - g) * amt;
+      b += (255 - b) * amt;
+    } else {
+      r *= 1 + amt;
+      g *= 1 + amt;
+      b *= 1 + amt;
+    }
+    return "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+  }
+  var NAIL_PATHS = {
+    almond: "M24,74 C24,20 176,20 176,74 C179,150 181,250 172,318 C164,383 128,414 100,416 C72,414 36,383 28,318 C19,250 21,150 24,74 Z",
+    stiletto: "M22,70 C22,18 178,18 178,70 C181,160 177,270 160,340 C145,396 108,420 100,420 C92,420 55,396 40,340 C23,270 19,160 22,70 Z",
+    coffin: "M20,68 C20,18 180,18 180,68 C183,150 184,240 182,302 C181,352 170,388 148,404 L52,404 C30,388 19,352 18,302 C16,240 17,150 20,68 Z",
+    oval: "M26,72 C26,22 174,22 174,72 C178,160 178,270 160,340 C145,398 118,418 100,418 C82,418 55,398 40,340 C22,270 22,160 26,72 Z",
+    squoval: "M22,64 C22,24 178,24 178,64 C180,150 180,240 178,310 C177,368 152,400 100,402 C48,400 23,368 22,310 C20,240 20,150 22,64 Z",
+    ballerina: "M26,70 C26,20 174,20 174,70 C178,160 179,250 178,320 C177,362 165,390 142,406 L58,406 C35,390 23,362 22,320 C21,250 22,160 26,70 Z"
+  };
+  function nailPath(shape) {
+    return NAIL_PATHS[shape] || NAIL_PATHS.almond;
+  }
+  var FINGER_PATH = "M14,-240 C10,-140 8,-40 14,66 C17,140 16,240 22,318 C27,382 58,430 100,432 C142,430 173,382 178,318 C184,240 183,140 186,66 C192,-40 190,-140 186,-240 Z";
+  function stageDefs(level, opts = {}) {
+    const polish = opts.polishColor || level.polish;
+    const accent = level.accent || GAME_CONFIG.palette.rose;
+    const isOld = opts.step === "file";
+    const main = isOld ? "#4c4652" : polish;
+    return `
+  <defs>
+    <linearGradient id="bna-skin" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#f6cbb4"/><stop offset=".18" stop-color="#ffe6d6"/>
+      <stop offset=".46" stop-color="#ffeede"/><stop offset=".74" stop-color="#f8cdb6"/>
+      <stop offset="1" stop-color="#dca289"/>
+    </linearGradient>
+    <linearGradient id="bna-skin-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c98f78" stop-opacity=".55"/>
+      <stop offset=".35" stop-color="#c98f78" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b97c6c" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="bna-lacquer" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="${shade(main, 0.52)}"/>
+      <stop offset=".28" stop-color="${shade(main, 0.24)}"/>
+      <stop offset=".58" stop-color="${main}"/>
+      <stop offset=".84" stop-color="${shade(main, -0.18)}"/>
+      <stop offset="1" stop-color="${shade(main, -0.34)}"/>
+    </linearGradient>
+    <!-- 揭幕甲面板用：饱和度更高、避免顶部过白发虚 -->
+    <linearGradient id="bna-lacquer2" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="${shade(main, 0.3)}"/>
+      <stop offset=".38" stop-color="${shade(main, 0.1)}"/>
+      <stop offset=".68" stop-color="${main}"/>
+      <stop offset="1" stop-color="${shade(main, -0.22)}"/>
+    </linearGradient>
+    <linearGradient id="bna-sheen" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".82"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bna-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2d6"/><stop offset=".25" stop-color="#e6c398"/>
+      <stop offset=".5" stop-color="#b98156"/><stop offset=".72" stop-color="#f4d9ac"/>
+      <stop offset="1" stop-color="#8d5c3c"/>
+    </linearGradient>
+    <radialGradient id="bna-pearl" cx=".32" cy=".26" r=".8">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#fff7f1"/>
+      <stop offset=".75" stop-color="#eed9df"/><stop offset="1" stop-color="#c9a6b8"/>
+    </radialGradient>
+    <linearGradient id="bna-mother" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf4"/><stop offset=".22" stop-color="#f3e2e8"/>
+      <stop offset=".45" stop-color="#d9e3ec"/><stop offset=".62" stop-color="#f7ead9"/>
+      <stop offset=".82" stop-color="#e6d3e4"/><stop offset="1" stop-color="#c9aebc"/>
+    </linearGradient>
+    <linearGradient id="bna-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset=".25" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset=".72" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="bna-liquid" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="${shade(accent, 0.5)}"/>
+      <stop offset=".5" stop-color="${accent}"/>
+      <stop offset="1" stop-color="${shade(accent, -0.3)}"/>
+    </linearGradient>
+    <radialGradient id="bna-halo" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#fff8f2" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#ffdcea" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffdcea" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 真实肤色：手指横向渐变（受光面偏左上，两侧收暗） -->
+    <linearGradient id="bna-skin-f" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d19072"/>
+      <stop offset=".15" stop-color="#f0bf9f"/>
+      <stop offset=".42" stop-color="#ffeadb"/>
+      <stop offset=".6" stop-color="#fff3e9"/>
+      <stop offset=".86" stop-color="#eab091"/>
+      <stop offset="1" stop-color="#c07a5e"/>
+    </linearGradient>
+    <!-- 掌背：中央受光、四周收暗的径向渐变 -->
+    <radialGradient id="bna-skin-p" cx=".45" cy=".26" r=".95">
+      <stop offset="0" stop-color="#ffeadb"/>
+      <stop offset=".45" stop-color="#fbd9c2"/>
+      <stop offset=".78" stop-color="#eeb295"/>
+      <stop offset="1" stop-color="#cf9073"/>
+    </radialGradient>
+    <!-- 指缝/关节环境光遮蔽 -->
+    <radialGradient id="bna-ao" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7a4433" stop-opacity=".4"/>
+      <stop offset=".65" stop-color="#7a4433" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#7a4433" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bna-soft" x="-40%" y="-30%" width="180%" height="170%">
+      <feDropShadow dx="6" dy="14" stdDeviation="14" flood-color="#7b4a6b" flood-opacity=".32"/>
+    </filter>
+    <filter id="bna-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bna-tool-shadow" x="-40%" y="-30%" width="190%" height="170%">
+      <feDropShadow dx="8" dy="12" stdDeviation="9" flood-color="#5d2f4b" flood-opacity=".36"/>
+    </filter>
+    <filter id="bna-jewel-sh" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#5d2f4b" flood-opacity=".6"/>
+    </filter>
+  </defs>`;
+  }
+  function frameArt() {
+    const corner = (x, y, sx, sy) => `<g transform="translate(${x},${y}) scale(${sx},${sy})">
+    <path d="M0,0 C42,4 76,18 92,52 C66,44 44,48 30,68 C36,38 24,16 0,0 Z" fill="url(#bna-metal)" fill-opacity=".55"/>
+    <path d="M4,8 C36,16 60,28 72,50" fill="none" stroke="#fff3dc" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M18,72 C26,52 44,40 68,38" fill="none" stroke="url(#bna-metal)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12,20 C8,28 12,36 20,36 C28,36 32,28 26,22 C22,18 16,17 12,20 Z" fill="url(#bna-pearl)"/>
+  </g>`;
+    return `
+  <g pointer-events="none">
+    <ellipse cx="640" cy="330" rx="470" ry="360" fill="url(#bna-halo)"/>
+    <path d="M0,0 L1280,0 L1280,72 C980,44 300,44 0,72 Z" fill="#7b4a6b" fill-opacity=".14"/>
+    <path d="M0,720 L1280,720 L1280,646 C980,674 300,674 0,646 Z" fill="#7b4a6b" fill-opacity=".14"/>
+    ${corner(24, 26, 1, 1)}${corner(1256, 26, -1, 1)}
+    ${corner(24, 694, 1, -1)}${corner(1256, 694, -1, -1)}
+    <path d="M60,96 C220,112 420,104 560,88" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M720,88 C880,104 1060,112 1220,96" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+  </g>`;
+  }
+  function stepDots(step) {
+    const order = GAME_CONFIG.steps.order;
+    const idx = Math.max(0, order.indexOf(step));
+    const dot = (i) => {
+      const x = 640 + (i - 1) * 52;
+      const on2 = i === idx, done = i < idx;
+      return `<g transform="translate(${x},46)">
+      ${on2 ? `<circle cx="0" cy="0" r="21" fill="#fff6e8" opacity=".45" filter="url(#bna-glow)"/>` : ""}
+      <circle cx="0" cy="0" r="${on2 ? 15 : 12}" fill="url(#bna-pearl)" stroke="url(#bna-metal)" stroke-width="${on2 ? 3.2 : 2}"/>
+      ${done ? `<path d="M-6,0 C-2,4 1,7 6,-5" fill="none" stroke="#b8608c" stroke-width="3" stroke-linecap="round"/>` : ""}
+      <ellipse cx="-4" cy="-5" rx="4.2" ry="2.8" fill="#ffffff" opacity=".8"/>
+      ${on2 ? `<circle cx="0" cy="0" r="21" fill="none" stroke="#d9a37a" stroke-width="1.6" stroke-dasharray="3 5"/>` : ""}
+    </g>`;
+    };
+    return `<g id="step-dots" pointer-events="none">${[0, 1, 2].map(dot).join("")}</g>`;
+  }
+  function progressVial(progress = 0, visible = true) {
+    const p = Math.max(0, Math.min(1, progress));
+    const top = 608 - 462 * p;
+    const body = "M1188,132 C1184,132 1180,142 1180,156 L1180,594 C1180,616 1190,626 1206,626 C1222,626 1232,616 1232,594 L1232,156 C1232,142 1228,132 1224,132 Z";
+    return `<g id="progress-vial" opacity="${visible ? 1 : 0.35}" pointer-events="none">
+    <defs><clipPath id="bna-vial-clip"><path d="${body}"/></clipPath></defs>
+    <path d="${body}" fill="url(#bna-glass)" opacity=".55"/>
+    <g clip-path="url(#bna-vial-clip)">
+      <path d="M1178,${top} C1192,${top - 7} 1206,${top + 7} 1220,${top} C1228,${top - 4} 1234,${top} 1236,${top} L1236,632 L1178,632 Z" fill="url(#bna-liquid)" opacity=".92"/>
+      <path d="M1178,${top} C1192,${top - 8} 1208,${top + 8} 1236,${top}" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4"/>
+    </g>
+    <path d="${body}" fill="none" stroke="url(#bna-metal)" stroke-width="4"/>
+    <path d="M1190,150 L1190,590" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+    ${[190, 280, 370, 460, 550].map((y) => `<path d="M1220,${y} L1230,${y}" stroke="#fff3dc" stroke-opacity=".5" stroke-width="2"/>`).join("")}
+    <path d="M1182,126 C1182,110 1192,102 1206,102 C1220,102 1230,110 1230,126 Z" fill="url(#bna-metal)"/>
+    <ellipse cx="1206" cy="104" rx="13" ry="6" fill="url(#bna-pearl)"/>
+    <path d="M1180,632 C1180,644 1190,650 1206,650 C1222,650 1232,644 1232,632 Z" fill="url(#bna-metal)"/>
+  </g>`;
+  }
+  function fingerArt(level, opts = {}) {
+    const step = opts.step || "file";
+    const d = nailPath(level.shape);
+    const o = NAIL_ORIGIN;
+    const polish = opts.polishColor || level.polish;
+    return `<g id="finger-group" transform="translate(${o.x},${o.y}) rotate(${o.rot} ${o.cx} ${o.cy})">
+    <path d="${FINGER_PATH}" fill="url(#bna-skin)" filter="url(#bna-soft)"/>
+    <path d="${FINGER_PATH}" fill="url(#bna-skin-side)"/>
+    <path d="M30,-220 C24,-100 26,10 34,92" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width="9" stroke-linecap="round"/>
+    <path d="M172,-220 C178,-100 176,10 168,92" fill="none" stroke="#b77967" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M18,72 C42,48 76,42 100,42 C124,42 158,48 182,72 C176,88 150,96 100,96 C50,96 24,88 18,72 Z" fill="#e8b49c" opacity=".62"/>
+    <path d="M22,70 C46,50 76,45 100,45 C124,45 154,50 178,70" fill="none" stroke="#ffffff" stroke-opacity=".58" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 珍珠戒指（新增的珠宝工坊细节） -->
+    <g transform="translate(0,-64)">
+      <path d="M12,26 C12,10 52,2 100,2 C148,2 188,10 188,26 C188,42 148,50 100,50 C52,50 12,42 12,26 Z" fill="none" stroke="url(#bna-metal)" stroke-width="11"/>
+      <path d="M100,-10 C88,-10 80,-2 80,8 C80,18 88,24 100,24 C112,24 120,18 120,8 C120,-2 112,-10 100,-10 Z" fill="url(#bna-pearl)" stroke="url(#bna-metal)" stroke-width="3"/>
+      <ellipse cx="94" cy="1" rx="5" ry="3" fill="#ffffff" opacity=".85"/>
+    </g>
+
+    <!-- 指甲 -->
+    <g id="nail-group">
+      <path id="nail-base" d="${d}" fill="url(#bna-lacquer)" stroke="url(#bna-metal)" stroke-width="3"/>
+      <path d="M40,86 C58,66 82,60 100,60 C118,60 142,66 160,86 C142,102 118,108 100,108 C82,108 58,102 40,86 Z" fill="#ffffff" opacity=".2"/>
+      <path d="M34,96 C30,170 34,260 52,330 C64,372 82,394 100,400 C74,388 52,350 42,296 C32,230 30,150 34,96 Z" fill="url(#bna-sheen)" opacity=".72"/>
+      <path d="M166,96 C172,170 168,260 150,330 C138,372 120,394 100,400 C128,388 150,350 160,296 C170,230 172,150 166,96 Z" fill="#ffffff" opacity=".14"/>
+      <path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
+      <path id="nail-hit" d="${d}" fill="transparent" stroke="none"/>
+    </g>
+
+    ${step === "file" ? `
+      <g id="old-polish-marks" opacity=".55">
+        <path d="M46,140 C70,126 130,126 154,140" fill="none" stroke="#1f1c26" stroke-opacity=".45" stroke-width="9" stroke-linecap="round"/>
+        <path d="M40,206 C68,194 132,194 160,206" fill="none" stroke="#1f1c26" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+        <path d="M48,272 C72,262 128,262 152,272" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/>
+      </g>` : ""}
+  </g>`;
+  }
+  function fileArt() {
+    return `<g id="file-tool" transform="translate(${FILE_TOOL_ORIGIN.x},${FILE_TOOL_ORIGIN.y}) rotate(${FILE_TOOL_ORIGIN.rot})" filter="url(#bna-tool-shadow)">
+    <path d="M52,4 C92,10 126,52 140,124 C158,222 128,400 74,556 C60,586 24,580 20,548 C56,410 72,258 56,152 C44,70 30,26 52,4 Z" fill="url(#bna-mother)" stroke="url(#bna-metal)" stroke-width="7"/>
+    <path d="M52,18 C82,32 108,68 120,132 C136,224 110,388 66,534 C56,556 38,554 34,538 C66,400 82,250 66,150 C54,78 44,40 52,18 Z" fill="url(#bna-sheen)" opacity=".62"/>
+    <path d="M40,60 C64,124 76,236 58,366" fill="none" stroke="#b98c9a" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M92,74 C118,158 118,282 92,404" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M28,536 C36,566 62,574 74,548" fill="none" stroke="url(#bna-metal)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M42,516 C52,504 66,508 70,520 C74,532 62,542 52,536 C46,532 42,526 42,516 Z" fill="url(#bna-pearl)" stroke="url(#bna-metal)" stroke-width="3"/>
+  </g>`;
+  }
+  function brushArt(color) {
+    return `<g id="brush-tool" transform="translate(792,150) rotate(-24)" filter="url(#bna-tool-shadow)">
+    <path d="M30,0 C46,-8 74,-8 90,0 L94,34 C94,48 84,56 60,56 C36,56 26,48 26,34 Z" fill="url(#bna-metal)"/>
+    <path d="M34,52 C34,68 42,78 42,96 L42,300 C42,320 78,320 78,300 L78,96 C78,78 86,68 86,52 Z" fill="url(#bna-glass)" stroke="url(#bna-metal)" stroke-width="4"/>
+    <path d="M46,80 L46,286" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+    <path d="M42,150 C42,200 78,200 78,150 C78,190 42,196 42,240 C42,262 78,262 78,240 C78,278 42,270 42,300 C60,310 78,302 78,300" fill="none" stroke="${color}" stroke-opacity=".55" stroke-width="12"/>
+    <path d="M42,300 C42,332 34,372 46,404 C52,420 68,420 74,404 C86,372 78,332 78,300 C66,312 54,312 42,300 Z" fill="${color}" stroke="url(#bna-metal)" stroke-width="3"/>
+    <path d="M52,316 C48,346 48,376 56,398" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  </g>`;
+  }
+  function placedJewel(catId, x, y, size = 72, tint) {
+    const svg = decorSVG(catId, size, tint);
+    return svg.replace("<svg ", `<svg class="placed-jewel" x="${x - size / 2}" y="${y - size / 2}" `);
+  }
+  function fingerBody(bx, by, tx, ty, bw, tw) {
+    const dx = tx - bx, dy = ty - by;
+    const L = Math.hypot(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L;
+    const nx = -uy, ny = ux;
+    const hb = bw / 2, ht = tw / 2;
+    const b1x = bx + nx * hb, b1y = by + ny * hb;
+    const b2x = bx - nx * hb, b2y = by - ny * hb;
+    const t1x = tx + nx * ht, t1y = ty + ny * ht;
+    const t2x = tx - nx * ht, t2y = ty - ny * ht;
+    return `M${b1x.toFixed(1)},${b1y.toFixed(1)} L${t1x.toFixed(1)},${t1y.toFixed(1)} Q${(tx + nx * ht * 2.6).toFixed(1)},${(ty + ny * ht * 2.6).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${(tx - nx * ht * 2.6).toFixed(1)},${(ty - ny * ht * 2.6).toFixed(1)} ${t2x.toFixed(1)},${t2y.toFixed(1)} L${b2x.toFixed(1)},${b2y.toFixed(1)} Z`;
+  }
+  function cartoonNail(cx, cy, alpha, w, h, level) {
+    const jw = Math.max(9, w * 0.5);
+    const decorId = level.decor || "pearls";
+    const T = `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${alpha.toFixed(1)})`;
+    const nailD = `M0,${-h * 0.5} C${w * 0.5},${-h * 0.32} ${w * 0.5},${h * 0.46} 0,${h * 0.5} C${-w * 0.5},${h * 0.46} ${-w * 0.5},${-h * 0.32} 0,${-h * 0.5} Z`;
+    const plateD = `M0,${-h * 0.5} C${w * 0.54},${-h * 0.34} ${w * 0.54},${h * 0.5} 0,${h * 0.58} C${-w * 0.54},${h * 0.5} ${-w * 0.54},${-h * 0.34} 0,${-h * 0.5} Z`;
+    return `
+  <g transform="${T}">
+    <path d="${nailD}" fill="#f6ddcf" opacity=".92"/>
+    <path d="${nailD}" fill="none" stroke="#d3a594" stroke-width="1" opacity=".55"/>
+    <path d="${plateD}" fill="url(#bna-lacquer2)" opacity=".97"/>
+    <path d="${plateD}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M${-w * 0.18},${-h * 0.3} C${-w * 0.26},${-h * 0.04} ${-w * 0.24},${h * 0.2} ${-w * 0.14},${h * 0.34}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="${Math.max(1.5, w * 0.1)}" stroke-linecap="round"/>
+    <g filter="url(#bna-jewel-sh)">${decorSVG(decorId, jw, level.accent).replace("<svg ", `<svg x="${-jw / 2}" y="${-jw / 2 + h * 0.04}" `)}</g>
+    <path d="M${w * 0.24},${-h * 0.36} L${w * 0.3},${-h * 0.24} L${w * 0.42},${-h * 0.18} L${w * 0.3},${-h * 0.12} L${w * 0.24},${h * 0.02} L${w * 0.18},${-h * 0.12} L${w * 0.06},${-h * 0.18} L${w * 0.18},${-h * 0.24} Z" fill="#ffffff" opacity=".85"/>
+  </g>`;
+  }
+  function revealHandArt(level) {
+    const F = [
+      { b: [560, 556], t: [430, 402], bw: 50, tw: 27, len: 50 },
+      // 拇指
+      { b: [588, 512], t: [548, 250], bw: 54, tw: 28, len: 56 },
+      // 食指
+      { b: [640, 500], t: [650, 212], bw: 60, tw: 30, len: 62 },
+      // 中指
+      { b: [694, 512], t: [742, 248], bw: 56, tw: 28, len: 58 },
+      // 无名指
+      { b: [752, 540], t: [838, 336], bw: 44, tw: 22, len: 46 }
+      // 尾指
+    ];
+    const nails = F.map((g) => {
+      const dx = g.t[0] - g.b[0], dy = g.t[1] - g.b[1];
+      const L = Math.hypot(dx, dy) || 1;
+      const f = 1 - g.len / 2 / L - 0.01;
+      const cx = g.b[0] + dx * f, cy = g.b[1] + dy * f;
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+      return {
+        cx,
+        cy,
+        ang,
+        w: g.tw * 1.04,
+        h: g.len,
+        body: fingerBody(g.b[0], g.b[1], g.t[0], g.t[1], g.bw, g.tw)
+      };
+    });
+    const palm = "M522,556 C520,498 574,478 640,478 C706,478 760,498 758,556 C762,632 726,694 640,696 C554,694 526,632 522,556 Z";
+    const wrist = "M572,692 C572,726 566,758 640,760 C714,758 708,726 708,692 Z";
+    return `
+  <g id="reveal-hand" transform="translate(648,540) scale(0.9) translate(-648,-476)">
+    <defs>
+      <linearGradient id="bna-hand-skin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffead9"/><stop offset=".5" stop-color="#f8c8b0"/><stop offset="1" stop-color="#e3a78b"/>
+      </linearGradient>
+      <radialGradient id="bna-hand-palm" cx=".5" cy=".32" r=".85">
+        <stop offset="0" stop-color="#ffe6d6"/><stop offset=".55" stop-color="#f6c4aa"/><stop offset="1" stop-color="#dc9c7f"/>
+      </radialGradient>
+      <linearGradient id="bna-hand-side" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#cf8d72" stop-opacity=".5"/>
+        <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#c5856a" stop-opacity=".45"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="648" cy="476" rx="392" ry="322" fill="url(#bna-halo)"/>
+    <ellipse cx="640" cy="712" rx="190" ry="44" fill="#7b4a6b" opacity=".18" filter="url(#bna-glow)"/>
+    <path d="${wrist}" fill="url(#bna-hand-palm)"/>
+    ${nails.map((n) => `<path d="${n.body}" fill="url(#bna-hand-skin)"/>`).join("")}
+    ${nails.map((n) => `<path d="${n.body}" fill="url(#bna-hand-side)" opacity=".5"/>`).join("")}
+    <path d="${palm}" fill="url(#bna-hand-palm)"/>
+    <path d="${palm}" fill="url(#bna-hand-side)" opacity=".5"/>
+    <path d="M512,476 C560,448 720,448 770,476" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+    ${nails.map((n) => cartoonNail(n.cx, n.cy, n.ang, n.w, n.h, level)).join("")}
+  </g>`;
+  }
+  function stageSVG(level, opts = {}) {
+    const step = opts.step || "file";
+    const progress = opts.progress || 0;
+    return `<svg id="stage-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    ${stageDefs(level, opts)}
+    ${frameArt()}
+    ${stepDots(step)}
+    ${fingerArt(level, opts)}
+    ${step === "file" ? fileArt() : ""}
+    ${step === "polish" ? brushArt(opts.polishColor || level.polish) : ""}
+    ${progressVial(progress, step !== "decor")}
+    ${(opts.jewels || []).map((j) => placedJewel(j.cat, j.x, j.y, j.size || 70, level.accent)).join("")}
+  </svg>`;
+  }
+  function revealSVG(level, opts = {}) {
+    return `<svg id="stage-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    ${stageDefs(level, { step: "decor", polishColor: opts.polishColor || level.polish })}
+    ${frameArt()}
+    ${revealHandArt(level)}
+  </svg>`;
+  }
+  function loaderSVG() {
+    return `<svg class="loader-art" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="ld-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff2d6"/><stop offset=".45" stop-color="#d9a37a"/><stop offset="1" stop-color="#8d5c3c"/>
+      </linearGradient>
+      <radialGradient id="ld-pearl" cx=".32" cy=".26" r=".8">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f6e2e8"/><stop offset="1" stop-color="#c9a6b8"/>
+      </radialGradient>
+      <linearGradient id="ld-liquid" x1="0" y1="0" x2=".6" y2="1">
+        <stop offset="0" stop-color="#ffe8f1"/><stop offset=".5" stop-color="#e7a8c4"/><stop offset="1" stop-color="#a85583"/>
+      </linearGradient>
+    </defs>
+    <g class="ld-ring">
+      <circle cx="130" cy="130" r="106" fill="none" stroke="url(#ld-metal)" stroke-width="2" stroke-dasharray="3 9"/>
+      ${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<g transform="rotate(${a} 130 130)"><ellipse cx="130" cy="24" rx="8" ry="8" fill="url(#ld-pearl)" stroke="url(#ld-metal)" stroke-width="1.6"/></g>`).join("")}
+    </g>
+    <g class="ld-bottle">
+      <path d="M112,72 C112,64 148,64 148,72 L148,88 C148,94 158,100 164,112 C172,128 172,178 166,194 C160,208 100,208 94,194 C88,178 88,128 96,112 C102,100 112,94 112,88 Z" fill="url(#ld-liquid)" stroke="url(#ld-metal)" stroke-width="4"/>
+      <path d="M104,120 C100,146 100,176 106,190" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="6" stroke-linecap="round"/>
+      <path d="M108,58 C108,50 152,50 152,58 L152,72 C152,78 108,78 108,72 Z" fill="url(#ld-metal)"/>
+      <ellipse cx="130" cy="52" rx="16" ry="7" fill="url(#ld-pearl)"/>
+    </g>
+    <g class="ld-drops">
+      <path d="M196,96 C192,106 188,112 196,118 C204,112 200,106 196,96 Z" fill="url(#ld-liquid)"/>
+      <path d="M64,150 C60,160 56,166 64,172 C72,166 68,160 64,150 Z" fill="url(#ld-pearl)"/>
+      <path d="M190,178 C186,188 182,194 190,200 C198,194 194,188 190,178 Z" fill="url(#ld-liquid)"/>
+    </g>
+  </svg>`;
+  }
+
+  // src/core/save.js
+  var KEY = GAME_CONFIG.save.key;
+  var DEFAULT = {
+    version: GAME_CONFIG.save.version,
+    level: 1,
+    stars: {},
+    // { [levelId]: 1..3 }
+    totalStars: 0,
+    bestAccuracy: 0,
+    guideDone: false,
+    setsDone: 0
+  };
+  var memory = null;
+  function clone(o) {
+    return JSON.parse(JSON.stringify(o));
+  }
+  function load() {
+    if (memory) return memory;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        memory = Object.assign(clone(DEFAULT), parsed);
+        memory.stars = parsed.stars || {};
+        return memory;
+      }
+    } catch (e) {
+    }
+    memory = clone(DEFAULT);
+    return memory;
+  }
+  function save(patch) {
+    const s = load();
+    Object.assign(s, patch || {});
+    try {
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch (e) {
+    }
+    return s;
+  }
+  function recordClear(levelId, stars, accuracy) {
+    const s = load();
+    const prev = s.stars[levelId] || 0;
+    s.stars[levelId] = Math.max(prev, stars);
+    s.totalStars = Object.values(s.stars).reduce((a, b) => a + b, 0);
+    s.bestAccuracy = Math.max(s.bestAccuracy || 0, accuracy || 0);
+    s.level = Math.max(s.level, Math.min(levelId + 1, 50));
+    s.setsDone = Object.keys(s.stars).length;
+    return save({});
+  }
+  function isGuideDone() {
+    return !!load().guideDone;
+  }
+  function setGuideDone(v) {
+    return save({ guideDone: !!v });
+  }
+  function reset() {
+    memory = clone(DEFAULT);
+    try {
+      localStorage.removeItem(KEY);
+    } catch (e) {
+    }
+    return memory;
+  }
+
+  // src/game/state.js
+  var PHASE = { LOADING: "loading", MENU: "menu", PLAY: "play", REVEAL: "reveal", COMPLETE: "complete" };
+  var STEP = { FILE: "file", POLISH: "polish", DECOR: "decor" };
+  var J = GAME_CONFIG.judge;
+  var listeners = /* @__PURE__ */ new Map();
+  function on(evt, fn) {
+    if (!listeners.has(evt)) listeners.set(evt, []);
+    listeners.get(evt).push(fn);
+    return () => off(evt, fn);
+  }
+  function off(evt, fn) {
+    const a = listeners.get(evt) || [];
+    const i = a.indexOf(fn);
+    if (i >= 0) a.splice(i, 1);
+  }
+  function emit(evt, data) {
+    (listeners.get(evt) || []).slice().forEach((fn) => {
+      try {
+        fn(data);
+      } catch (e) {
+        console.warn("[BNA] listener", evt, e);
+      }
+    });
+  }
+  var state = {
+    phase: PHASE.LOADING,
+    levelId: 1,
+    level: getLevel(1),
+    step: STEP.FILE,
+    progress: 0,
+    holding: false,
+    fileSegments: 0,
+    polishColor: null,
+    coverage: 0,
+    painted: /* @__PURE__ */ new Set(),
+    gridTotal: 0,
+    jewels: [],
+    selectedTray: null,
+    dragCat: null,
+    accuracy: 0,
+    stars: 0,
+    totalStars: 0,
+    guideActive: false,
+    guideStep: 0,
+    paused: false,
+    doubled: false
+  };
+  var gridCtx = null;
+  var nailPath2D = null;
+  var gridPoints = [];
+  function buildGrid(level) {
+    const c = document.createElement("canvas");
+    c.width = 200;
+    c.height = 420;
+    gridCtx = c.getContext("2d");
+    nailPath2D = new Path2D(nailPath(level.shape));
+    gridPoints = [];
+    const cols = J.polishGridCols, rows = J.polishGridRows;
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        const x = (col + 0.5) * (200 / cols);
+        const y = (r + 0.5) * (420 / rows);
+        if (gridCtx.isPointInPath(nailPath2D, x, y)) gridPoints.push(`${col},${r},${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+    }
+    state.gridTotal = gridPoints.length;
+  }
+  function toNailLocal(x, y) {
+    const o = NAIL_ORIGIN;
+    const rad = -o.rot * Math.PI / 180;
+    const px = x - o.x, py = y - o.y;
+    const dx = px - o.cx, dy = py - o.cy;
+    return {
+      x: o.cx + dx * Math.cos(rad) - dy * Math.sin(rad),
+      y: o.cy + dx * Math.sin(rad) + dy * Math.cos(rad)
+    };
+  }
+  function init3() {
+    const s = load();
+    state.totalStars = s.totalStars || 0;
+    state.levelId = Math.max(1, Math.min(LEVEL_COUNT, s.level || 1));
+    state.level = getLevel(state.levelId);
+    emit("init", state);
+  }
+  function setPhase(phase) {
+    state.phase = phase;
+    emit("phase", phase);
+  }
+  function startLevel(id) {
+    state.levelId = Math.max(1, Math.min(LEVEL_COUNT, id));
+    state.level = getLevel(state.levelId);
+    state.step = STEP.FILE;
+    state.progress = 0;
+    state.holding = false;
+    state.fileSegments = 0;
+    state.polishColor = state.level.polish;
+    state.coverage = 0;
+    state.painted = /* @__PURE__ */ new Set();
+    state.jewels = [];
+    state.selectedTray = null;
+    state.dragCat = null;
+    state.accuracy = 0;
+    state.stars = 0;
+    state.doubled = false;
+    state.guideStep = 0;
+    buildGrid(state.level);
+    setPhase(PHASE.PLAY);
+    emit("level", state.level);
+    emit("step", state.step);
+    trackLevelStart(state.levelId);
+    trackCustom("set_start", { level: state.levelId, shape: state.level.shape, decor: state.level.decor });
+    return state.level;
+  }
+  function restartLevel() {
+    return startLevel(state.levelId);
+  }
+  function setHolding(v) {
+    if (state.step !== STEP.FILE || state.paused) return;
+    if (v && !state.holding) {
+      state.fileSegments += 1;
+      emit("file_start");
+    }
+    if (!v && state.holding) emit("file_stop");
+    state.holding = !!v;
+  }
+  function tick(dt) {
+    if (state.phase !== PHASE.PLAY || state.step !== STEP.FILE || state.paused || !state.holding) return;
+    const before = state.progress;
+    state.progress = Math.min(1, state.progress + dt / state.level.fileMs);
+    if (state.progress !== before) emit("progress", state.progress);
+    if (state.progress >= J.fileProgressMax) completeStep();
+  }
+  function setPolishColor(color) {
+    state.polishColor = color;
+    emit("polish_color", color);
+  }
+  function paintAt(x, y, radius = J.polishBrushRadius) {
+    if (state.phase !== PHASE.PLAY || state.step !== STEP.POLISH || state.paused) return state.coverage;
+    const p = toNailLocal(x, y);
+    let changed = false;
+    gridPoints.forEach((g) => {
+      const [col, r, gx, gy] = g.split(",");
+      const dx = Number(gx) - p.x, dy = Number(gy) - p.y;
+      if (dx * dx + dy * dy <= radius * radius) {
+        const key = `${col},${r}`;
+        if (!state.painted.has(key)) {
+          state.painted.add(key);
+          changed = true;
+        }
+      }
+    });
+    if (changed) {
+      state.coverage = state.gridTotal ? state.painted.size / state.gridTotal : 0;
+      emit("coverage", state.coverage);
+      if (state.coverage >= J.polishCoverageTarget) completeStep();
+    }
+    return state.coverage;
+  }
+  function selectTray(catId) {
+    state.selectedTray = catId;
+    state.dragCat = catId;
+    emit("tray", catId);
+  }
+  function canPlaceJewel(x, y, insideNail) {
+    if (state.phase !== PHASE.PLAY || state.step !== STEP.DECOR) return false;
+    if (J.decorInsideNailOnly && !insideNail) return false;
+    if (state.jewels.length >= state.level.decorCount) return false;
+    return state.jewels.every((j) => Math.hypot(j.x - x, j.y - y) >= J.decorMinSpacing);
+  }
+  function placeJewel(x, y, catId, insideNail) {
+    if (!canPlaceJewel(x, y, insideNail)) return false;
+    const jewel = {
+      id: "j" + Date.now() + Math.floor(Math.random() * 1e3),
+      cat: catId || state.dragCat || state.level.decor,
+      x,
+      y,
+      size: 62 + Math.round(Math.random() * 16)
+    };
+    state.jewels.push(jewel);
+    emit("jewel", jewel);
+    emit("progress", state.jewels.length / state.level.decorCount);
+    return true;
+  }
+  function canConfirm() {
+    return state.step === STEP.DECOR && state.jewels.length >= state.level.decorCount;
+  }
+  function completeStep() {
+    if (state.guideActive) {
+      state.guideActive = false;
+      emit("guide_done");
+    }
+    if (state.step === STEP.FILE) {
+      state.step = STEP.POLISH;
+      state.progress = 0;
+      emit("step", state.step);
+      emit("progress", 0);
+      trackCustom("step_clear", { level: state.levelId, step: "file" });
+    } else if (state.step === STEP.POLISH) {
+      state.step = STEP.DECOR;
+      state.progress = 0;
+      emit("step", state.step);
+      emit("progress", 0);
+      trackCustom("step_clear", { level: state.levelId, step: "polish", coverage: Number(state.coverage.toFixed(3)) });
+    } else if (state.step === STEP.DECOR) {
+      finishLevel();
+    }
+  }
+  function finishLevel() {
+    const lv = state.level;
+    const colorMatch = state.polishColor === lv.polish ? 1 : 0.55;
+    const themeHits = state.jewels.filter((j) => j.cat === lv.decor).length;
+    const themeRatio = state.jewels.length ? themeHits / state.jewels.length : 0;
+    const centerScore = state.jewels.length ? state.jewels.reduce((a, j) => {
+      const p = toNailLocal(j.x, j.y);
+      return a + (1 - Math.min(1, Math.hypot(p.x - 100, p.y - 210) / 210));
+    }, 0) / state.jewels.length : 0;
+    const placement = themeRatio * 0.65 + centerScore * 0.35;
+    const fileScore = Math.max(0.55, 1 - Math.max(0, state.fileSegments - 1) * 0.11);
+    state.accuracy = colorMatch * 0.34 + placement * 0.33 + fileScore * 0.33;
+    const [t1, t2, t3] = J.starThresholds;
+    state.stars = state.accuracy >= t3 ? 3 : state.accuracy >= t2 ? 2 : state.accuracy >= t1 ? 1 : 1;
+    recordClear(state.levelId, state.stars, state.accuracy);
+    trackLevelWin(state.levelId, { stars: state.stars, accuracy: Number(state.accuracy.toFixed(3)) });
+    onLevelCleared();
+    cloudSave("bna_progress", { level: state.levelId, stars: state.stars });
+    state.totalStars = load().totalStars;
+    setPhase(PHASE.REVEAL);
+    emit("reveal", {
+      level: lv,
+      stars: state.stars,
+      accuracy: state.accuracy,
+      flawless: state.accuracy >= t3
+    });
+  }
+  function doubleStars() {
+    if (state.doubled) return false;
+    state.doubled = true;
+    state.stars = Math.min(6, state.stars * 2);
+    recordClear(state.levelId, state.stars, state.accuracy);
+    trackCustom("ad_double_stars", { level: state.levelId, stars: state.stars });
+    emit("stars_doubled", state.stars);
+    return true;
+  }
+  function nextLevel() {
+    if (state.levelId >= LEVEL_COUNT) {
+      setPhase(PHASE.COMPLETE);
+      emit("complete", { totalStars: state.totalStars });
+      trackCustom("campaign_complete", { totalStars: state.totalStars });
+      return null;
+    }
+    return startLevel(state.levelId + 1);
+  }
+  function goMenu() {
+    setPhase(PHASE.MENU);
+  }
+  function setGuide(active, stepName) {
+    state.guideActive = !!active;
+    const map = { file_hold: 0, polish_drag: 1, decor_place: 2 };
+    state.guideStep = map[stepName] != null ? map[stepName] : state.guideStep;
+    emit("guide", { active: state.guideActive, step: state.guideStep });
+  }
+  var state_default = {
+    PHASE,
+    STEP,
+    state,
+    on,
+    off,
+    emit,
+    init: init3,
+    setPhase,
+    startLevel,
+    restartLevel,
+    setHolding,
+    tick,
+    setPolishColor,
+    paintAt,
+    selectTray,
+    canPlaceJewel,
+    placeJewel,
+    canConfirm,
+    completeStep,
+    finishLevel,
+    doubleStars,
+    nextLevel,
+    goMenu,
+    setGuide,
+    toNailLocal,
+    LEVEL_COUNT
+  };
+
+  // src/ui/ui.js
+  var ui_exports = {};
+  __export(ui_exports, {
+    default: () => ui_default,
+    finishLoading: () => finishLoading,
+    initUI: () => initUI,
+    openShare: () => openShare,
+    renderPlay: () => renderPlay,
+    showComplete: () => showComplete,
+    showDomainLock: () => showDomainLock,
+    showLoading: () => showLoading,
+    showMenu: () => showMenu,
+    showPause: () => showPause,
+    showReveal: () => showReveal,
+    showToast: () => showToast,
+    showTutorial: () => showTutorial,
+    updateDomainCountdown: () => updateDomainCountdown
+  });
+
+  // config/locales.js
+  var LOCALES = {
+    en: {
+      lang_name: "English",
+      game_title: "BLUSH NAIL ATELIER",
+      game_title_short: "Blush Nail Atelier",
+      game_sub: "Shape · Polish · Adorn",
+      loading_brand: "PIPYGAMES.COM",
+      loading_text: "PREPARING THE ATELIER",
+      loading_tip_1: "Hold the mother-of-pearl file to shape each nail.",
+      loading_tip_2: "Sweep the brush across the nail for an even coat.",
+      loading_tip_3: "Drag jewels onto the nail, then press the golden seal.",
+      loading_tip_4: "Fifty signature sets are waiting in the atelier.",
+      domain_lock_title: "Unauthorized Domain",
+      domain_lock_msg: "This game runs only on pipygames.com. Redirecting in",
+      domain_lock_secs: "s",
+      menu_play: "ENTER THE ATELIER",
+      menu_continue: "CONTINUE",
+      menu_howto: "How to play",
+      menu_share: "INVITE FRIENDS",
+      menu_chapter: "CHAPTER",
+      menu_set: "SET",
+      menu_best: "BEST",
+      hud_quit: "LEAVE",
+      hud_level: "SET",
+      hud_of: "/",
+      hud_step: "STEP",
+      hud_progress: "PROGRESS",
+      hud_shape: "SHAPE",
+      hud_polish: "LACQUER",
+      hud_decor: "JEWELS",
+      step_file: "SHAPE",
+      step_polish: "POLISH",
+      step_decor: "ADORN",
+      step_file_hint: "TAP AND HOLD",
+      step_file_sub: "Hold the file until the crystal vial is full",
+      step_polish_hint: "SWEEP TO POLISH",
+      step_polish_sub: "Choose a lacquer, then paint the whole nail",
+      step_decor_hint: "PLACE THE JEWELS",
+      step_decor_sub: "Choose a tray, drag each jewel onto the nail",
+      step_confirm: "CONFIRM",
+      step_done: "LOVELY!",
+      palette_title: "LACQUERS",
+      decor_title: "JEWEL TRAYS",
+      tray_locked: "LOCKED",
+      guide_skip: "SKIP GUIDE",
+      guide_hold: "Press and hold here",
+      guide_drag: "Sweep back and forth",
+      guide_place: "Drag the jewel onto the nail",
+      guide_button: "GUIDE",
+      guide_done: "NICE!",
+      reveal_awesome: "Awesome!",
+      reveal_great: "Lovely!",
+      reveal_good: "Pretty!",
+      reveal_tap: "TAP TO CONTINUE",
+      reveal_stars: "STARS",
+      reveal_flawless: "FLAWLESS SET",
+      reveal_double: "DOUBLE STARS",
+      reveal_doubled: "STARS DOUBLED",
+      reveal_next: "NEXT SET",
+      share_title: "INVITE A FRIEND",
+      share_sub: "Share your signature set",
+      share_nickname: "YOUR NICKNAME",
+      share_placeholder: "Enter a nickname",
+      share_invite: "invites you to play Blush Nail Atelier",
+      share_copy: "COPY LINK",
+      share_copied: "LINK COPIED",
+      share_card: "SAVE SHARE CARD",
+      share_card_hint: "Card saved — add it to your post",
+      share_close: "CLOSE",
+      share_mobile: "SHARE",
+      share_saved: "CARD SAVED",
+      share_note: "YouTube, TikTok and Instagram use a share card and a copied link.",
+      share_open: "OPEN",
+      pause_title: "PAUSED",
+      pause_resume: "RESUME",
+      pause_restart: "RESTART SET",
+      pause_menu: "MAIN MENU",
+      complete_title: "ATELIER COMPLETE",
+      complete_msg: "All 50 signature sets are yours.",
+      complete_replay: "PLAY AGAIN",
+      complete_share: "SHARE YOUR WORK",
+      tutor_title: "HOW TO PLAY",
+      tutor_1: "Press and hold the file to shape the nail until the vial fills.",
+      tutor_2: "Pick a lacquer and sweep the brush to coat the whole nail.",
+      tutor_3: "Choose a jewel tray, drag each piece onto the nail, then confirm.",
+      tutor_ok: "GOT IT",
+      set_label: "Set",
+      chapter_label: "Chapter"
+    },
+    zh: {
+      lang_name: "中文",
+      game_title: "绯色美甲工坊",
+      game_title_short: "绯色美甲工坊",
+      game_sub: "打磨 · 上色 · 镶饰",
+      loading_brand: "PIPYGAMES.COM",
+      loading_text: "正在布置工坊",
+      loading_tip_1: "按住贝母锉刀，为指甲修出完美弧度。",
+      loading_tip_2: "用刷子来回轻扫，让甲油均匀覆盖。",
+      loading_tip_3: "把珠宝拖到指甲上，再按下金色印章。",
+      loading_tip_4: "工坊里还有五十套高定美甲等你完成。",
+      domain_lock_title: "未授权域名",
+      domain_lock_msg: "本游戏仅在 pipygames.com 运行，即将跳转，倒计时",
+      domain_lock_secs: "秒",
+      menu_play: "进入工坊",
+      menu_continue: "继续游戏",
+      menu_howto: "玩法说明",
+      menu_share: "邀请好友",
+      menu_chapter: "章节",
+      menu_set: "套",
+      menu_best: "最佳",
+      hud_quit: "离开",
+      hud_level: "第",
+      hud_of: "/",
+      hud_step: "步骤",
+      hud_progress: "进度",
+      hud_shape: "甲型",
+      hud_polish: "甲油",
+      hud_decor: "饰品",
+      step_file: "修形",
+      step_polish: "上色",
+      step_decor: "镶饰",
+      step_file_hint: "按住不动",
+      step_file_sub: "按住锉刀，直到水晶瓶被填满",
+      step_polish_hint: "轻扫上色",
+      step_polish_sub: "选一瓶甲油，涂满整片指甲",
+      step_decor_hint: "放上珠宝",
+      step_decor_sub: "挑一个托盘，把珠宝逐枚拖到指甲上",
+      step_confirm: "确认",
+      step_done: "真漂亮！",
+      palette_title: "甲油",
+      decor_title: "珠宝托盘",
+      tray_locked: "未解锁",
+      guide_skip: "跳过引导",
+      guide_hold: "在这里按住不放",
+      guide_drag: "来回轻扫",
+      guide_place: "把珠宝拖到指甲上",
+      guide_button: "引导",
+      guide_done: "做得好！",
+      reveal_awesome: "太棒了！",
+      reveal_great: "真好看！",
+      reveal_good: "很漂亮！",
+      reveal_tap: "点击继续",
+      reveal_stars: "星级",
+      reveal_flawless: "完美套装",
+      reveal_double: "星级翻倍",
+      reveal_doubled: "已翻倍",
+      reveal_next: "下一套",
+      share_title: "邀请好友",
+      share_sub: "分享你的高定美甲",
+      share_nickname: "你的昵称",
+      share_placeholder: "输入昵称",
+      share_invite: "邀请你来玩绯色美甲工坊",
+      share_copy: "复制链接",
+      share_copied: "链接已复制",
+      share_card: "保存分享卡片",
+      share_card_hint: "卡片已保存，发布时添加即可",
+      share_close: "关闭",
+      share_mobile: "分享",
+      share_saved: "卡片已保存",
+      share_note: "YouTube、TikTok 与 Instagram 使用分享卡片加复制链接。",
+      share_open: "打开",
+      pause_title: "已暂停",
+      pause_resume: "继续",
+      pause_restart: "重做本套",
+      pause_menu: "返回首页",
+      complete_title: "工坊圆满",
+      complete_msg: "五十套高定美甲全部完成。",
+      complete_replay: "再玩一次",
+      complete_share: "分享作品",
+      tutor_title: "玩法说明",
+      tutor_1: "按住锉刀修形，直到水晶瓶填满。",
+      tutor_2: "选一瓶甲油，用刷子涂满整片指甲。",
+      tutor_3: "挑选珠宝托盘，逐枚拖到指甲上，然后确认。",
+      tutor_ok: "明白了",
+      set_label: "第",
+      chapter_label: "章节"
+    }
+  };
+
+  // src/core/i18n.js
+  var LANG = GAME_CONFIG.lang === "zh" ? "zh" : "en";
+  var IS_ZH = LANG === "zh";
+  var DICT = LOCALES[LANG] || LOCALES.en;
+  function t(key) {
+    const v = DICT[key];
+    if (v === void 0) {
+      console.warn("[i18n] missing key:", LANG, key);
+      return "";
+    }
+    return v;
+  }
+  function lvlName(level) {
+    return IS_ZH ? level.nameZh : level.nameEn;
+  }
+  function chapterName(level) {
+    return IS_ZH ? level.chapterZh : level.chapterEn;
+  }
+  function polishName(level) {
+    return IS_ZH ? level.polishZh : level.polishEn;
+  }
+  function categoryName(cat) {
+    return IS_ZH ? cat.zh : cat.en;
+  }
+  function shapeName(shape) {
+    return IS_ZH ? shape.zh : shape.en;
+  }
+  function levelLabel(level, total) {
+    if (IS_ZH) return `第 ${level.id} / ${total} 套`;
+    return `Set ${level.id} / ${total}`;
+  }
+  function shareInvite(nickname) {
+    const who = nickname && nickname.trim() ? "@" + nickname.trim().replace(/^@+/, "") : "";
+    const phrase = IS_ZH ? GAME_CONFIG.meta.titleZh : GAME_CONFIG.meta.title;
+    const verb = IS_ZH ? "邀请你来玩" : "invites you to play";
+    return who ? `${who} ${verb} ${phrase}` : `${verb} ${phrase}`;
+  }
+
+  // src/game/input.js
+  var input_exports = {};
+  __export(input_exports, {
+    attach: () => attach,
+    beginDrag: () => beginDrag,
+    clearPaint: () => clearPaint,
+    clientToStage: () => clientToStage,
+    default: () => input_default,
+    destroy: () => destroy,
+    isInsideNail: () => isInsideNail
+  });
+
+  // src/core/particles.js
+  var canvas = null;
+  var ctx = null;
+  var raf = 0;
+  var W = 1280;
+  var H = 720;
+  var parts = [];
+  var dpr = 1;
+  var TYPES = {
+    dust: { life: 620, size: [2, 5], vy: [-0.5, -1.6], color: "#fff6ee" },
+    sparkle: { life: 900, size: [4, 12], vy: [-0.4, -1.5], color: "#ffe9b8" },
+    petal: { life: 2100, size: [7, 15], vy: [0.5, 1.3], color: "#f7c6d9" },
+    glitter: { life: 1100, size: [2, 6], vy: [-0.2, 0.9], color: "#ffffff" }
+  };
+  function rnd(a, b) {
+    return a + Math.random() * (b - a);
+  }
+  function init4(el2) {
+    canvas = el2;
+    ctx = canvas.getContext("2d");
+    resize();
+    window.addEventListener("resize", resize);
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function resize() {
+    if (!canvas || !ctx) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function emit2(type, x, y, count = 10) {
+    const cfg = TYPES[type] || TYPES.sparkle;
+    for (let i = 0; i < count; i++) {
+      parts.push({
+        type,
+        x: x + rnd(-14, 14),
+        y: y + rnd(-14, 14),
+        vx: rnd(-1.5, 1.5),
+        vy: rnd(cfg.vy[0], cfg.vy[1]),
+        size: rnd(cfg.size[0], cfg.size[1]),
+        age: 0,
+        life: cfg.life * rnd(0.7, 1.25),
+        spin: rnd(0, Math.PI * 2),
+        spinV: rnd(-0.05, 0.05),
+        color: cfg.color,
+        alpha: rnd(0.55, 1)
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  function starPath(c, cx, cy, r) {
+    c.beginPath();
+    const inner = r * 0.28;
+    for (let i = 0; i < 8; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 4;
+      const rr = i % 2 === 0 ? r : inner;
+      const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+  }
+  function petalPath(c, cx, cy, r, rot) {
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(rot);
+    c.beginPath();
+    c.moveTo(0, -r);
+    c.bezierCurveTo(r * 0.9, -r * 0.55, r * 0.75, r * 0.65, 0, r);
+    c.bezierCurveTo(-r * 0.75, r * 0.65, -r * 0.9, -r * 0.55, 0, -r);
+    c.closePath();
+    c.restore();
+  }
+  function draw(p) {
+    const k = 1 - p.age / p.life;
+    ctx.globalAlpha = Math.max(0, k) * p.alpha;
+    if (p.type === "petal") {
+      ctx.fillStyle = p.color;
+      petalPath(ctx, p.x, p.y, p.size, p.spin);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.55)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    } else if (p.type === "dust" || p.type === "glitter") {
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
+      g.addColorStop(0, p.color);
+      g.addColorStop(0.45, "rgba(255,240,225,.55)");
+      g.addColorStop(1, "rgba(255,240,225,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.shadowColor = "rgba(255,226,170,.9)";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = p.color;
+      starPath(ctx, p.x, p.y, p.size);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame(ts) {
+    if (!ctx) {
+      raf = 0;
+      return;
+    }
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.age += 16.6;
+      if (p.age >= p.life) {
+        parts.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.type === "petal" ? 6e-3 : -4e-3;
+      p.spin += p.spinV;
+      draw(p);
+    }
+    raf = parts.length ? requestAnimationFrame(frame) : 0;
+  }
+
+  // src/game/input.js
+  var stageEl = null;
+  var polishCanvas = null;
+  var pctx = null;
+  var dpr2 = 1;
+  var raf2 = 0;
+  var lastTs = 0;
+  var painting = false;
+  var ghost = null;
+  var dragCat = null;
+  var lastPaint = null;
+  var nail2d = new Path2D(nailPath("almond"));
+  var W2 = 1280;
+  var H2 = 720;
+  function attach(els) {
+    stageEl = els.stage;
+    polishCanvas = els.polishCanvas;
+    pctx = polishCanvas ? polishCanvas.getContext("2d") : null;
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    stageEl.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    stageEl.addEventListener("contextmenu", (e) => e.preventDefault());
+    on("step", (s) => {
+      nail2d = new Path2D(nailPath(state.level.shape));
+      if (s !== STEP.POLISH) {
+        clearPaint();
+        stop("polish");
+        painting = false;
+        lastPaint = null;
+      }
+      if (s !== STEP.FILE) stop("filing");
+    });
+    on("level", () => clearPaint());
+    raf2 = requestAnimationFrame(loop);
+  }
+  function resizeCanvas() {
+    if (!polishCanvas || !pctx) return;
+    dpr2 = Math.min(2, window.devicePixelRatio || 1);
+    polishCanvas.width = Math.round(W2 * dpr2);
+    polishCanvas.height = Math.round(H2 * dpr2);
+    pctx.setTransform(dpr2, 0, 0, dpr2, 0, 0);
+  }
+  function clearPaint() {
+    if (pctx) pctx.clearRect(0, 0, W2, H2);
+    painting = false;
+    lastPaint = null;
+  }
+  function clientToStage(e) {
+    const svg = document.getElementById("stage-art");
+    if (!svg || !svg.getScreenCTM) return { x: 0, y: 0 };
+    const m = svg.getScreenCTM();
+    if (!m) return { x: 0, y: 0 };
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return { x: p.x, y: p.y };
+  }
+  function isInsideNail(e) {
+    const hit = document.getElementById("nail-hit");
+    if (!hit || !hit.isPointInFill || !hit.getScreenCTM) {
+      const p2 = clientToStage(e);
+      const l = toNailLocal(p2.x, p2.y);
+      return l.x > 12 && l.x < 188 && l.y > 30 && l.y < 410;
+    }
+    const m = hit.getScreenCTM();
+    if (!m) return false;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return hit.isPointInFill(new DOMPoint(p.x, p.y));
+  }
+  function applyNailTransform(c) {
+    const o = NAIL_ORIGIN;
+    c.translate(o.x + o.cx, o.y + o.cy);
+    c.rotate(o.rot * Math.PI / 180);
+    c.translate(-o.cx, -o.cy);
+  }
+  function paintStroke(x, y, radius, color) {
+    if (!pctx) return;
+    const p = toNailLocal(x, y);
+    pctx.save();
+    pctx.setTransform(dpr2, 0, 0, dpr2, 0, 0);
+    applyNailTransform(pctx);
+    pctx.clip(nail2d);
+    const g = pctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(0.62, color);
+    g.addColorStop(1, color + "00");
+    pctx.globalAlpha = 0.62;
+    pctx.fillStyle = g;
+    pctx.beginPath();
+    pctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    pctx.fill();
+    pctx.globalAlpha = 0.22;
+    pctx.strokeStyle = "#ffffff";
+    pctx.lineWidth = 3;
+    pctx.beginPath();
+    pctx.moveTo(p.x - radius * 0.5, p.y - radius * 0.28);
+    pctx.quadraticCurveTo(p.x, p.y - radius * 0.5, p.x + radius * 0.5, p.y - radius * 0.24);
+    pctx.stroke();
+    pctx.restore();
+  }
+  function beginDrag(cat, e) {
+    dragCat = cat;
+    selectTray(cat);
+    showGhost(cat, e.clientX, e.clientY);
+    play("click", false, 0.6);
+  }
+  function showGhost(cat, cx, cy) {
+    removeGhost();
+    ghost = document.createElement("div");
+    ghost.className = "drag-ghost";
+    ghost.innerHTML = decorSVG(cat, 88, (GAME_CONFIG.decorCategories.find((c) => c.id === cat) || {}).tint);
+    ghost.style.left = cx + "px";
+    ghost.style.top = cy + "px";
+    document.body.appendChild(ghost);
+  }
+  function moveGhost(e) {
+    if (!ghost) return;
+    ghost.style.left = e.clientX + "px";
+    ghost.style.top = e.clientY + "px";
+    const ok = isInsideNail(e);
+    ghost.classList.toggle("is-valid", ok);
+  }
+  function removeGhost() {
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    ghost = null;
+  }
+  function onDown(e) {
+    if (state.phase !== PHASE.PLAY || state.paused) return;
+    unlock();
+    const step = state.step;
+    const p = clientToStage(e);
+    if (step === STEP.FILE) {
+      setHolding(true);
+      startLoop("filing");
+      emit("guide_action", "file_hold");
+      try {
+        stageEl.setPointerCapture(e.pointerId);
+      } catch (err) {
+      }
+    } else if (step === STEP.POLISH) {
+      painting = true;
+      startLoop("polish");
+      doPaint(e, p);
+      emit("guide_action", "polish_drag");
+    } else if (step === STEP.DECOR) {
+      if (ghost && dragCat) return;
+      const cat = state.dragCat || state.selectedTray || state.level.decor;
+      tryPlace(e, cat);
+    }
+  }
+  function doPaint(e, p) {
+    const lv = state.level;
+    const color = state.polishColor || lv.polish;
+    if (lastPaint) {
+      const dist = Math.hypot(p.x - lastPaint.x, p.y - lastPaint.y);
+      const steps = Math.min(12, Math.max(1, Math.ceil(dist / (lv.brushRadius * 0.5))));
+      for (let i = 1; i <= steps; i++) {
+        const x = lastPaint.x + (p.x - lastPaint.x) * i / steps;
+        const y = lastPaint.y + (p.y - lastPaint.y) * i / steps;
+        paintStroke(x, y, lv.brushRadius, color);
+        paintAt(x, y, lv.brushRadius);
+      }
+    } else {
+      paintStroke(p.x, p.y, lv.brushRadius, color);
+      paintAt(p.x, p.y, lv.brushRadius);
+    }
+    lastPaint = p;
+    if (Math.random() < 0.3) emit2("glitter", p.x, p.y, 2);
+    const brush = document.getElementById("brush-tool");
+    if (brush) brush.setAttribute("transform", `translate(${p.x - 60},${p.y - 404}) rotate(-24 60 404)`);
+  }
+  function onMove(e) {
+    if (ghost) {
+      moveGhost(e);
+      return;
+    }
+    if (state.phase !== PHASE.PLAY || state.paused) return;
+    if (state.step === STEP.POLISH && painting) {
+      doPaint(e, clientToStage(e));
+    }
+  }
+  function onUp(e) {
+    if (state.step === STEP.FILE && state.holding) {
+      setHolding(false);
+      stop("filing");
+    }
+    if (painting) {
+      painting = false;
+      lastPaint = null;
+      stop("polish");
+    }
+    if (ghost && dragCat) {
+      const cat = dragCat;
+      const ok = tryPlace(e, cat);
+      removeGhost();
+      dragCat = null;
+      if (!ok) play("click", false, 0.35);
+    }
+  }
+  function tryPlace(e, cat) {
+    if (state.phase !== PHASE.PLAY || state.step !== STEP.DECOR) return false;
+    const p = clientToStage(e);
+    const inside = isInsideNail(e);
+    if (!canPlaceJewel(p.x, p.y, inside)) {
+      if (!inside) emit2("dust", p.x, p.y, 4);
+      return false;
+    }
+    const ok = placeJewel(p.x, p.y, cat, inside);
+    if (ok) {
+      play("place", false, 0.85);
+      play("sparkle", false, 0.45);
+      emit2("sparkle", p.x, p.y, 12);
+      emit("guide_action", "decor_place");
+    }
+    return ok;
+  }
+  function loop(ts) {
+    const dt = Math.min(64, lastTs ? ts - lastTs : 16);
+    lastTs = ts;
+    if (state.phase === PHASE.PLAY && state.step === STEP.FILE) {
+      tick(dt);
+      const tool = document.getElementById("file-tool");
+      if (tool) {
+        const a = state.holding ? Math.sin(ts / 62) * 13 : Math.sin(ts / 420) * 2.5;
+        const f = FILE_TOOL_ORIGIN;
+        tool.setAttribute("transform", `translate(${f.x + a},${f.y - a * 0.7}) rotate(${f.rot + a * 0.12})`);
+      }
+      if (state.holding && Math.random() < 0.55) {
+        emit2("dust", 640 + (Math.random() - 0.5) * 90, 470 + (Math.random() - 0.5) * 60, GAME_CONFIG.judge.fileDustPerTick);
+      }
+    }
+    raf2 = requestAnimationFrame(loop);
+  }
+  function destroy() {
+    if (raf2) cancelAnimationFrame(raf2);
+    removeGhost();
+  }
+  var input_default = { attach, beginDrag, isInsideNail, clientToStage, clearPaint, destroy };
+
+  // src/core/share.js
+  var share_exports = {};
+  __export(share_exports, {
+    buildPayload: () => buildPayload,
+    copyLink: () => copyLink,
+    default: () => share_default,
+    downloadCard: () => downloadCard,
+    getGameUrl: () => getGameUrl,
+    isMobile: () => isMobile,
+    openWebShare: () => openWebShare,
+    renderShareCard: () => renderShareCard,
+    trackShare: () => trackShare,
+    webShare: () => webShare
+  });
+  var GAME_URL = GAME_CONFIG.meta.gameUrl;
+  var enc = encodeURIComponent;
+  var URL_BUILDERS = {
+    facebook: (u, tx) => `https://www.facebook.com/sharer/sharer.php?u=${enc(u)}&quote=${enc(tx)}`,
+    x: (u, tx) => `https://twitter.com/intent/tweet?url=${enc(u)}&text=${enc(tx)}&hashtags=${enc(GAME_CONFIG.meta.shareHashtags.join(","))}`,
+    reddit: (u, tx) => `https://www.reddit.com/submit?url=${enc(u)}&title=${enc(tx)}`,
+    whatsapp: (u, tx) => `https://api.whatsapp.com/send?text=${enc(tx + " " + u)}`,
+    telegram: (u, tx) => `https://t.me/share/url?url=${enc(u)}&text=${enc(tx)}`,
+    linkedin: (u, tx) => `https://www.linkedin.com/sharing/share-offsite/?url=${enc(u)}&summary=${enc(tx)}`,
+    discord: (u, tx) => `https://discord.com/channels/@me?url=${enc(u)}`
+  };
+  function getGameUrl() {
+    return GAME_URL;
+  }
+  function buildPayload(nickname) {
+    return {
+      title: IS_ZH ? GAME_CONFIG.meta.titleZh : GAME_CONFIG.meta.title,
+      text: shareInvite(nickname),
+      url: GAME_URL
+    };
+  }
+  function isMobile() {
+    return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && window.innerWidth < 900;
+  }
+  async function webShare(payload) {
+    if (!navigator.share) return false;
+    try {
+      await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function openWebShare(platformId, payload) {
+    const build = URL_BUILDERS[platformId];
+    if (!build) return false;
+    const w = 640, h = 560;
+    const left = Math.max(0, (screen.width - w) / 2);
+    const top = Math.max(0, (screen.height - h) / 2);
+    const win = window.open(
+      build(payload.url, payload.text),
+      "_blank",
+      `width=${w},height=${h},left=${left},top=${top},noopener,noreferrer`
+    );
+    return !!win;
+  }
+  function copyLink(url = GAME_URL) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(url).then(() => true).catch(() => fallbackCopy(url));
+    }
+    return Promise.resolve(fallbackCopy(url));
+  }
+  function fallbackCopy(url) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.cssText = "position:fixed;opacity:0;top:0;left:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  function loadImage(src) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  async function captureStage(stageEl2, canvas2, c) {
+    if (!stageEl2) return false;
+    const svg = stageEl2.querySelector("svg");
+    if (!svg) return false;
+    try {
+      const clone2 = svg.cloneNode(true);
+      clone2.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone2.setAttribute("width", String(clone2.viewBox.baseVal.width || 1280));
+      clone2.setAttribute("height", String(clone2.viewBox.baseVal.height || 720));
+      const str = new XMLSerializer().serializeToString(clone2);
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
+      const im = await loadImage(url);
+      if (!im) return false;
+      const cw = canvas2.width, ch = canvas2.height;
+      const s = Math.max(cw / (clone2.viewBox.baseVal.width || 1280), ch / (clone2.viewBox.baseVal.height || 720));
+      const dw = 1280 * s, dh = 720 * s;
+      c.save();
+      c.globalAlpha = 0.92;
+      c.drawImage(im, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      c.restore();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  async function renderShareCard(nickname, stageEl2) {
+    const W3 = GAME_CONFIG.share.cardWidth;
+    const H3 = GAME_CONFIG.share.cardHeight;
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = W3;
+    canvas2.height = H3;
+    const c = canvas2.getContext("2d");
+    const isFile = location.protocol === "file:";
+    const bg = isFile ? null : await loadImage("assets/images/bg-salon.png");
+    if (bg) {
+      const s = Math.max(W3 / bg.width, H3 / bg.height);
+      c.drawImage(bg, (W3 - bg.width * s) / 2, (H3 - bg.height * s) / 2, bg.width * s, bg.height * s);
+    } else {
+      const g = c.createLinearGradient(0, 0, W3, H3);
+      g.addColorStop(0, "#f9e4ec");
+      g.addColorStop(0.42, "#e7a8c4");
+      g.addColorStop(0.75, "#cdb4e8");
+      g.addColorStop(1, "#b8608c");
+      c.fillStyle = g;
+      c.fillRect(0, 0, W3, H3);
+      for (let i = 0; i < 26; i++) {
+        const x = i * 197 % W3, y = i * 83 % H3;
+        const r = 26 + i % 5 * 24;
+        const gl = c.createRadialGradient(x, y, 0, x, y, r);
+        gl.addColorStop(0, "rgba(255,255,255,.24)");
+        gl.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gl;
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    const captured = await captureStage(stageEl2, canvas2, c);
+    if (!captured) {
+      const poster = isFile ? null : await loadImage("assets/images/og-cover.png");
+      if (poster) {
+        c.save();
+        c.globalAlpha = 0.9;
+        roundRect(c, 60, 60, W3 - 120, H3 - 190, 34);
+        c.clip();
+        c.drawImage(poster, 60, 60, W3 - 120, H3 - 190);
+        c.restore();
+      } else {
+        c.save();
+        c.globalAlpha = 0.55;
+        const pg = c.createLinearGradient(60, 60, W3 - 60, H3 - 190);
+        pg.addColorStop(0, "#fff6f0");
+        pg.addColorStop(1, "#e7a8c4");
+        c.fillStyle = pg;
+        roundRect(c, 60, 60, W3 - 120, H3 - 190, 34);
+        c.fill();
+        c.restore();
+        c.fillStyle = "rgba(123,74,107,.72)";
+        c.font = `bold 74px Georgia, serif`;
+        c.textAlign = "center";
+        c.fillText(GAME_CONFIG.meta.title, W3 / 2, H3 / 2 - 40);
+      }
+    }
+    const barY = H3 - 168;
+    const grad = c.createLinearGradient(0, barY, W3, H3);
+    grad.addColorStop(0, "rgba(74,44,64,.86)");
+    grad.addColorStop(1, "rgba(123,74,107,.72)");
+    c.fillStyle = grad;
+    roundRect(c, 28, barY, W3 - 56, 140, 28);
+    c.fill();
+    c.strokeStyle = "rgba(244,220,182,.85)";
+    c.lineWidth = 2;
+    c.stroke();
+    const logo = isFile ? null : await loadImage("assets/images/logo.png");
+    if (logo) c.drawImage(logo, 56, barY + 22, 96, 96);
+    else {
+      const mg = c.createLinearGradient(56, barY + 22, 152, barY + 118);
+      mg.addColorStop(0, "#fff2d6");
+      mg.addColorStop(0.5, "#d9a37a");
+      mg.addColorStop(1, "#8d5c3c");
+      c.fillStyle = mg;
+      c.beginPath();
+      c.arc(104, barY + 70, 44, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "rgba(255,248,244,.9)";
+      c.beginPath();
+      c.arc(104, barY + 70, 34, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#7b4a6b";
+      c.font = "bold 48px Georgia, serif";
+      c.textAlign = "center";
+      c.fillText("B", 104, barY + 87);
+      c.textAlign = "left";
+    }
+    c.textAlign = "left";
+    const fontZh = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+    const fontEn = 'Georgia,"Times New Roman",serif';
+    const font = IS_ZH ? fontZh : fontEn;
+    c.fillStyle = "#fff8f4";
+    c.textBaseline = "middle";
+    c.font = `bold ${IS_ZH ? 34 : 32}px ${font}`;
+    c.fillText(shareInvite(nickname), 172, barY + 48, W3 - 240);
+    c.fillStyle = "#f4dcb6";
+    c.font = `${IS_ZH ? 22 : 24}px ${font}`;
+    c.fillText("PIPYGAMES.COM", 172, barY + 96, W3 - 240);
+    c.strokeStyle = "rgba(217,163,122,.75)";
+    c.lineWidth = 3;
+    roundRect(c, 14, 14, W3 - 28, H3 - 28, 30);
+    c.stroke();
+    try {
+      return canvas2.toDataURL("image/png");
+    } catch (e) {
+      const fallback = document.createElement("canvas");
+      fallback.width = W3;
+      fallback.height = H3;
+      const fc = fallback.getContext("2d");
+      fc.fillStyle = "#e7a8c4";
+      fc.fillRect(0, 0, W3, H3);
+      fc.fillStyle = "#fff8f4";
+      fc.font = "bold 56px Georgia, serif";
+      fc.textAlign = "center";
+      fc.fillText(GAME_CONFIG.meta.title, W3 / 2, H3 / 2);
+      return fallback.toDataURL("image/png");
+    }
+  }
+  function downloadCard(dataUrl, filename = "blush-nail-atelier-share.png") {
+    try {
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function trackShare(platform, nickname, method) {
+    trackCustom("share", {
+      platform,
+      method,
+      nickname: nickname || "",
+      game: GAME_CONFIG.meta.id,
+      lang: IS_ZH ? "zh" : "en"
+    });
+    track("share_click", { platform, method });
+  }
+  var share_default = {
+    getGameUrl,
+    buildPayload,
+    isMobile,
+    webShare,
+    openWebShare,
+    copyLink,
+    renderShareCard,
+    downloadCard,
+    trackShare
+  };
+
+  // src/ui/ui.js
+  var root;
+  var el = {};
+  var shareOpen = false;
+  var shareNickname = "";
+  var guideDismissed = false;
+  var toastTimer = 0;
+  var interstitialBusy = false;
+  var LANG_ATTR = IS_ZH ? "zh-CN" : "en";
+  function initUI(rootEl) {
+    root = rootEl;
+    document.documentElement.lang = LANG_ATTR;
+    root.innerHTML = `
+    <div id="app">
+      <div id="backdrop"></div>
+      <div id="backdrop-veil"></div>
+      <div id="stage-wrap">
+        <div id="stage">
+          <div id="stage-art-layer"></div>
+          <canvas id="polish-canvas"></canvas>
+          <canvas id="fx-canvas"></canvas>
+          <div id="stage-hint"></div>
+        </div>
+      </div>
+      <div id="hud"></div>
+      <div id="bottom-bar"></div>
+      <div id="guide-layer"></div>
+      <div id="overlay-root"></div>
+      <div id="toast"></div>
+    </div>`;
+    [
+      "backdrop",
+      "stage",
+      "stage-art-layer",
+      "polish-canvas",
+      "fx-canvas",
+      "stage-hint",
+      "hud",
+      "bottom-bar",
+      "guide-layer",
+      "overlay-root",
+      "toast"
+    ].forEach((id) => {
+      el[id] = document.getElementById(id);
+    });
+    init4(el["fx-canvas"]);
+    attach({ stage: el.stage, polishCanvas: el["polish-canvas"] });
+    bindState();
+    bindGlobalKeys();
+    showLoading();
+  }
+  function showLoading() {
+    el["overlay-root"].innerHTML = `
+    <div id="loading-screen" class="overlay loading-screen">
+      <div class="loading-inner">
+        ${loaderSVG()}
+        <div class="ld-brand">${t("loading_brand")}</div>
+        <div class="ld-title">${t("game_title")}</div>
+        <div class="ld-orbit"><span></span><span></span><span></span></div>
+        <div class="ld-text">${t("loading_text")}</div>
+        <div class="ld-tip" id="ld-tip">${t("loading_tip_1")}</div>
+      </div>
+    </div>`;
+    let i = 1;
+    const tips = ["loading_tip_1", "loading_tip_2", "loading_tip_3", "loading_tip_4"];
+    const timer = setInterval(() => {
+      const node = document.getElementById("ld-tip");
+      if (node) {
+        node.classList.remove("tip-in");
+        void node.offsetWidth;
+        node.textContent = t(tips[i % tips.length]);
+        node.classList.add("tip-in");
+      }
+      i++;
+    }, 1500);
+    el["overlay-root"].dataset.tipTimer = String(timer);
+  }
+  function finishLoading() {
+    const timer = Number(el["overlay-root"].dataset.tipTimer || 0);
+    if (timer) clearInterval(timer);
+    const scr = document.getElementById("loading-screen");
+    if (scr) {
+      scr.classList.add("fade-out");
+      setTimeout(() => showMenu(), 520);
+    } else showMenu();
+  }
+  function showDomainLock(ms) {
+    el["overlay-root"].innerHTML = `
+    <div class="overlay domain-lock">
+      <div class="glass-panel domain-panel">
+        <div class="panel-crest">${iconSVG("lock", 54)}</div>
+        <h2>${t("domain_lock_title")}</h2>
+        <p>${t("domain_lock_msg")} <b id="domain-secs">${Math.ceil(ms / 1e3)}</b> ${t("domain_lock_secs")}</p>
+        <div class="domain-brand">${t("loading_brand")}</div>
+      </div>
+    </div>`;
+  }
+  function updateDomainCountdown(msLeft) {
+    const n = document.getElementById("domain-secs");
+    if (n) n.textContent = String(Math.ceil(msLeft / 1e3));
+  }
+  function showMenu() {
+    goMenu();
+    document.getElementById("app").className = "phase-menu";
+    el["backdrop"].style.backgroundImage = "url('assets/images/bg-menu.png')";
+    el["stage-art-layer"].innerHTML = "";
+    clearPaint();
+    el.hud.innerHTML = "";
+    el["bottom-bar"].innerHTML = "";
+    el["stage-hint"].innerHTML = "";
+    el["guide-layer"].innerHTML = "";
+    const s = load();
+    const hasProgress = s.level > 1 || s.setsDone > 0;
+    const lv = LEVELS[Math.min(LEVEL_COUNT, Math.max(1, s.level)) - 1];
+    el["overlay-root"].innerHTML = `
+    <div class="overlay menu-screen">
+      <div class="menu-card glass-panel">
+        <div class="menu-crest">${iconSVG("star", 64)}</div>
+        <div class="menu-kicker">${t("loading_brand")}</div>
+        <h1 class="menu-title">${t("game_title")}</h1>
+        <div class="menu-rule"><i></i><span>✦</span><i></i></div>
+        <div class="menu-sub">${t("game_sub")}</div>
+        <div class="menu-progress">
+          <span>${t("menu_chapter")} ${lv.chapter} · ${chapterName(lv)}</span>
+          <span>${levelLabel(lv, LEVEL_COUNT)}</span>
+          <span>${t("menu_best")} ${s.totalStars || 0} ★</span>
+        </div>
+        <div class="menu-actions">
+          <button class="btn btn-primary" id="btn-play">${iconSVG("star", 26)}<span>${t(hasProgress ? "menu_continue" : "menu_play")}</span></button>
+          ${hasProgress ? `<button class="btn btn-ghost" id="btn-new">${iconSVG("restart", 24)}<span>${t("menu_play")}</span></button>` : ""}
+        </div>
+        <div class="menu-links">
+          <button class="link-btn" id="btn-howto">${t("menu_howto")}</button>
+          <button class="link-btn" id="btn-share-menu">${t("menu_share")}</button>
+        </div>
+      </div>
+    </div>`;
+    document.getElementById("btn-play").onclick = () => {
+      unlock();
+      play("open", false, 0.8);
+      startLevel(Math.min(LEVEL_COUNT, Math.max(1, s.level)));
+    };
+    const bn = document.getElementById("btn-new");
+    if (bn) bn.onclick = () => {
+      reset();
+      play("open", false, 0.8);
+      startLevel(1);
+    };
+    document.getElementById("btn-howto").onclick = showTutorial;
+    document.getElementById("btn-share-menu").onclick = () => openShare();
+  }
+  function renderPlay() {
+    shareOpen = false;
+    document.getElementById("app").className = "phase-play step-" + state.step;
+    el["backdrop"].style.backgroundImage = "url('assets/images/bg-salon.png')";
+    el["overlay-root"].innerHTML = "";
+    renderStage();
+    renderHUD();
+    renderBottomBar();
+    renderHint();
+    maybeGuide();
+  }
+  function renderStage() {
+    const s = state;
+    el["stage-art-layer"].innerHTML = stageSVG(s.level, {
+      step: s.step,
+      progress: s.progress,
+      polishColor: s.polishColor,
+      jewels: s.jewels
+    });
+  }
+  function renderHUD() {
+    const s = state;
+    const lv = s.level;
+    const stepKey = s.step === STEP.FILE ? "step_file" : s.step === STEP.POLISH ? "step_polish" : "step_decor";
+    const trayCat = GAME_CONFIG.decorCategories.find((c) => c.id === lv.decor) || GAME_CONFIG.decorCategories[0];
+    el.hud.innerHTML = `
+    <div class="hud-left">
+      <div class="hud-badge">
+        <div class="hud-chapter">${t("menu_chapter")} ${lv.chapter} · ${chapterName(lv)} · ${t(stepKey)}</div>
+        <div class="hud-level">${levelLabel(lv, LEVEL_COUNT)}</div>
+        <div class="hud-name">${lvlName(lv)}</div>
+      </div>
+      <div class="hud-specs">
+        <span>${shapeName(GAME_CONFIG.shapes.find((x) => x.id === lv.shape) || GAME_CONFIG.shapes[0])}</span>
+        <span>${polishName(lv)}</span>
+        <span>${categoryName(trayCat)}</span>
+      </div>
+    </div>
+    <!-- 顶部中央留给 SVG 三步珍珠指示器（对齐原作构图，不放文字） -->
+    <div class="hud-center"></div>
+    <div class="hud-right">
+      <button class="round-btn ${guideDismissed ? "is-on" : ""}" id="btn-guide" title="${t("guide_button")}">${iconSVG("guide", 30)}</button>
+      <button class="round-btn" id="btn-sound" title="">${iconSVG("sound", 30)}</button>
+      <button class="round-btn" id="btn-share-hud">${iconSVG("share", 30)}</button>
+      <button class="round-btn" id="btn-leave">${iconSVG("home", 30)}</button>
+    </div>`;
+    document.getElementById("btn-guide").onclick = () => {
+      guideDismissed = false;
+      setGuide(true, ["file_hold", "polish_drag", "decor_place"][state.guideStep]);
+      renderGuide(["file_hold", "polish_drag", "decor_place"][state.guideStep]);
+    };
+    document.getElementById("btn-sound").onclick = (e) => {
+      setMuted(!isMuted());
+      e.currentTarget.classList.toggle("is-muted", isMuted());
+    };
+    document.getElementById("btn-share-hud").onclick = () => openShare();
+    document.getElementById("btn-leave").onclick = showPause;
+  }
+  function renderHint() {
+    const s = state;
+    const main = s.step === STEP.FILE ? t("step_file_hint") : s.step === STEP.POLISH ? t("step_polish_hint") : t("step_decor_hint");
+    const sub = s.step === STEP.FILE ? t("step_file_sub") : s.step === STEP.POLISH ? t("step_polish_sub") : t("step_decor_sub") + ` · ${s.jewels.length} / ${s.level.decorCount}`;
+    el["stage-hint"].innerHTML = `
+    <div class="hint-main">${main}</div>
+    <div class="hint-sub">${sub}</div>`;
+  }
+  function renderBottomBar() {
+    const s = state;
+    if (s.step === STEP.FILE) {
+      el["bottom-bar"].innerHTML = `<div class="bar-caption">${t("hud_progress")} <b id="bar-pct">0%</b></div>`;
+      return;
+    }
+    if (s.step === STEP.POLISH) {
+      const palette = buildPalette(s.level);
+      el["bottom-bar"].innerHTML = `
+      <div class="bar-title">${t("palette_title")}</div>
+      <div class="palette-row">
+        ${palette.map((c) => `<button class="lacquer-chip ${c === s.polishColor ? "is-active" : ""}" data-color="${c}" style="--chip:${c}">
+            <span class="chip-glass"></span><span class="chip-shine"></span></button>`).join("")}
+      </div>
+      <div class="bar-caption">${t("hud_progress")} <b id="bar-pct">${Math.round(s.coverage * 100)}%</b></div>`;
+      el["bottom-bar"].querySelectorAll(".lacquer-chip").forEach((b) => {
+        b.onclick = () => {
+          setPolishColor(b.dataset.color);
+          play("click", false, 0.6);
+          el["bottom-bar"].querySelectorAll(".lacquer-chip").forEach((x) => x.classList.toggle("is-active", x === b));
+          const brush = document.getElementById("brush-tool");
+          if (brush) brush.setAttribute("fill", b.dataset.color);
+        };
+      });
+      return;
+    }
+    const cats = GAME_CONFIG.decorCategories;
+    const can = canConfirm();
+    el["bottom-bar"].innerHTML = `
+    <div class="bar-title">${t("decor_title")}</div>
+    <div class="tray-scroll">
+      <div class="tray-row">
+        ${cats.map((c) => `<button class="tray-btn ${s.selectedTray === c.id ? "is-active" : ""} ${c.id === s.level.decor ? "is-target" : ""}"
+            data-cat="${c.id}" title="${categoryName(c)}">
+            ${trayIconSVG(c, 74, s.selectedTray === c.id)}
+            <span class="tray-name">${categoryName(c)}</span>
+          </button>`).join("")}
+      </div>
+    </div>
+    <div class="bar-caption">${t("hud_progress")} <b id="bar-pct">${s.jewels.length} / ${s.level.decorCount}</b></div>
+    <button class="confirm-btn ${can ? "is-ready" : ""}" id="btn-confirm" ${can ? "" : "disabled"}>
+      ${iconSVG("check", 44)}
+    </button>`;
+    el["bottom-bar"].querySelectorAll(".tray-btn").forEach((b) => {
+      b.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        unlock();
+        beginDrag(b.dataset.cat, e);
+        el["bottom-bar"].querySelectorAll(".tray-btn").forEach((x) => x.classList.toggle("is-active", x === b));
+      });
+      b.addEventListener("click", () => {
+        selectTray(b.dataset.cat);
+        el["bottom-bar"].querySelectorAll(".tray-btn").forEach((x) => x.classList.toggle("is-active", x === b));
+      });
+    });
+    const cb = document.getElementById("btn-confirm");
+    if (cb) cb.onclick = () => {
+      if (!canConfirm()) return;
+      play("win", false, 0.7);
+      emit2("sparkle", 640, 340, 36);
+      completeStep();
+    };
+  }
+  function buildPalette(level) {
+    const pool2 = GAME_CONFIG.lacquers.filter((c) => c !== level.polish);
+    const picks = [];
+    const step = Math.max(1, Math.floor(pool2.length / 7));
+    for (let i = 0; i < 6; i++) picks.push(pool2[(level.id * 7 + i * step) % pool2.length]);
+    const all = [level.polish, ...picks];
+    return all.sort((a, b) => (a.charCodeAt(1) + level.id) % 7 - (b.charCodeAt(1) + level.id) % 7);
+  }
+  var GUIDE_HAND = `<svg viewBox="0 0 100 130" class="guide-hand" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gh-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0e4"/><stop offset=".55" stop-color="#ffdcc7"/><stop offset="1" stop-color="#d9a086"/></linearGradient>
+    <linearGradient id="gh-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2d6"/><stop offset="1" stop-color="#b98156"/></linearGradient>
+  </defs>
+  <path d="M38,126 C22,108 16,90 20,72 C23,58 30,50 36,44 L36,22 C36,14 42,9 48,10 C55,11 58,17 57,24 L56,44 C60,40 66,39 70,43 C74,46 75,51 74,56 C79,52 85,53 88,58 C91,63 89,69 86,74 C90,72 95,74 96,80 C98,88 92,102 82,112 C70,124 52,132 38,126 Z"
+        fill="url(#gh-skin)" stroke="url(#gh-gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M36,44 L36,24 C36,18 40,14 46,14" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56,46 C62,42 68,44 70,48 M74,58 C79,55 84,56 86,60 M86,76 C90,74 94,76 95,80" fill="none" stroke="#c98f78" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M30,118 C40,124 54,124 66,118" fill="none" stroke="url(#gh-gold)" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="43" cy="30" rx="4" ry="6" fill="#ffffff" opacity=".55"/>
+</svg>`;
+  function maybeGuide() {
+    if (isGuideDone()) {
+      guideDismissed = true;
+      const g = document.getElementById("btn-guide");
+      if (g) g.classList.add("is-on");
+      return;
+    }
+    const g0 = document.getElementById("btn-guide");
+    if (g0) g0.classList.remove("is-on");
+    const s = state;
+    const kind = s.step === STEP.FILE ? "file_hold" : s.step === STEP.POLISH ? "polish_drag" : "decor_place";
+    setGuide(true, kind);
+    renderGuide(kind);
+  }
+  function renderGuide(kind) {
+    const text = kind === "file_hold" ? t("guide_hold") : kind === "polish_drag" ? t("guide_drag") : t("guide_place");
+    const cls = kind === "file_hold" ? "g-hold" : kind === "polish_drag" ? "g-drag" : "g-place";
+    el["guide-layer"].innerHTML = `
+    <div class="guide-wrap ${cls}" id="guide-wrap">
+      <div class="guide-ripple"></div>
+      <div class="guide-cursor">${GUIDE_HAND}</div>
+      <div class="guide-bubble">${text}</div>
+      <button class="guide-skip" id="guide-skip">${t("guide_skip")}</button>
+    </div>`;
+    document.getElementById("guide-skip").onclick = () => {
+      setGuideDone(true);
+      guideDismissed = true;
+      setGuide(false);
+      el["guide-layer"].innerHTML = "";
+      const g = document.getElementById("btn-guide");
+      if (g) g.classList.add("is-on");
+    };
+    guideDismissed = false;
+  }
+  function onGuideAction(kind) {
+    const wrap = document.getElementById("guide-wrap");
+    if (!wrap) return;
+    wrap.classList.add("is-done");
+    setTimeout(() => {
+      if (wrap.parentNode) wrap.parentNode.innerHTML = "";
+    }, 460);
+    showToast(t("guide_done"), 900);
+  }
+  function showReveal(data) {
+    document.getElementById("app").className = "phase-reveal";
+    el["backdrop"].style.backgroundImage = "url('assets/images/bg-reveal.png')";
+    el["stage-art-layer"].innerHTML = revealSVG(state.level, { polishColor: state.polishColor });
+    el.hud.innerHTML = "";
+    el["bottom-bar"].innerHTML = "";
+    el["stage-hint"].innerHTML = "";
+    el["guide-layer"].innerHTML = "";
+    clearPaint();
+    play("win", false, 0.9);
+    emit2("petal", 640, 120, 26);
+    emit2("sparkle", 640, 330, 34);
+    const praise = data.stars >= 3 ? t("reveal_awesome") : data.stars === 2 ? t("reveal_great") : t("reveal_good");
+    const stars = Array.from({ length: 3 }, (_, i) => `<span class="star ${i < Math.min(3, data.stars) ? "is-lit" : ""}">${iconSVG("star", 46)}</span>`).join("");
+    el["overlay-root"].innerHTML = `
+    <div class="overlay reveal-screen" id="reveal-screen">
+      <div class="reveal-praise">${praise}</div>
+      ${data.flawless ? `<div class="reveal-flawless">${t("reveal_flawless")}</div>` : ""}
+      <div class="reveal-stars">${stars}</div>
+      <div class="reveal-meta">
+        <span>${lvlName(data.level)}</span>
+        <span>${t("reveal_stars")} ${data.stars}</span>
+      </div>
+      <div class="reveal-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-double">${iconSVG("gift", 24)}<span>${t("reveal_double")}</span></button>
+        <button class="btn btn-ghost btn-sm" id="btn-reveal-share">${iconSVG("share", 24)}<span>${t("menu_share")}</span></button>
+      </div>
+      <button class="reveal-tap" id="reveal-tap">${t("reveal_tap")}</button>
+    </div>`;
+    document.getElementById("btn-double").onclick = async (e) => {
+      const ok = await showRewarded("doubleStars");
+      if (ok && doubleStars()) {
+        e.currentTarget.classList.add("is-done");
+        e.currentTarget.querySelector("span").textContent = t("reveal_doubled");
+        showToast(t("reveal_doubled"));
+        play("sparkle", false, 0.9);
+      }
+    };
+    document.getElementById("btn-reveal-share").onclick = () => openShare();
+    document.getElementById("reveal-tap").onclick = advanceLevel;
+    document.getElementById("reveal-screen").onclick = (e) => {
+      if (e.target.id === "reveal-screen") advanceLevel();
+    };
+  }
+  var advanceLock = false;
+  async function advanceLevel() {
+    if (advanceLock || interstitialBusy) return;
+    advanceLock = true;
+    try {
+      const n = ADS_CONFIG.placements.stageClear.everyN || 4;
+      if (ADS_CONFIG.placements.stageClear.enabled && state.levelId % n === 0) {
+        interstitialBusy = true;
+        await showInterstitial("stageClear", { level: state.levelId });
+        interstitialBusy = false;
+      }
+      nextLevel();
+    } finally {
+      advanceLock = false;
+    }
+  }
+  function showComplete() {
+    document.getElementById("app").className = "phase-complete";
+    el["backdrop"].style.backgroundImage = "url('assets/images/bg-reveal.png')";
+    el["stage-art-layer"].innerHTML = revealSVG(LEVELS[LEVEL_COUNT - 1], {});
+    el.hud.innerHTML = "";
+    el["bottom-bar"].innerHTML = "";
+    el["stage-hint"].innerHTML = "";
+    el["overlay-root"].innerHTML = `
+    <div class="overlay">
+      <div class="glass-panel complete-panel">
+        <div class="panel-crest">${iconSVG("star", 68)}</div>
+        <h1>${t("complete_title")}</h1>
+        <p>${t("complete_msg")}</p>
+        <div class="complete-score">${load().totalStars} ★</div>
+        <div class="menu-actions">
+          <button class="btn btn-primary" id="btn-replay">${iconSVG("restart", 26)}<span>${t("complete_replay")}</span></button>
+          <button class="btn btn-ghost" id="btn-complete-share">${iconSVG("share", 26)}<span>${t("complete_share")}</span></button>
+        </div>
+      </div>
+    </div>`;
+    document.getElementById("btn-replay").onclick = () => {
+      reset();
+      startLevel(1);
+    };
+    document.getElementById("btn-complete-share").onclick = () => openShare();
+    emit2("petal", 640, 100, 40);
+    play("win", false, 1);
+  }
+  function showPause() {
+    state.paused = true;
+    stopAll();
+    el["overlay-root"].insertAdjacentHTML("beforeend", `
+    <div class="overlay pause-screen" id="pause-screen">
+      <div class="glass-panel pause-panel">
+        <div class="panel-crest">${iconSVG("guide", 52)}</div>
+        <h2>${t("pause_title")}</h2>
+        <button class="btn btn-primary" id="btn-resume">${iconSVG("check", 24)}<span>${t("pause_resume")}</span></button>
+        <button class="btn btn-ghost" id="btn-restart">${iconSVG("restart", 24)}<span>${t("pause_restart")}</span></button>
+        <button class="btn btn-ghost" id="btn-menu">${iconSVG("home", 24)}<span>${t("pause_menu")}</span></button>
+      </div>
+    </div>`);
+    document.getElementById("btn-resume").onclick = () => {
+      state.paused = false;
+      const p = document.getElementById("pause-screen");
+      if (p) p.remove();
+    };
+    document.getElementById("btn-restart").onclick = () => {
+      state.paused = false;
+      restartLevel();
+    };
+    document.getElementById("btn-menu").onclick = () => {
+      state.paused = false;
+      showMenu();
+    };
+  }
+  function showTutorial() {
+    el["overlay-root"].insertAdjacentHTML("beforeend", `
+    <div class="overlay tutorial-screen" id="tutorial-screen">
+      <div class="glass-panel tutorial-panel">
+        <div class="panel-crest">${iconSVG("guide", 56)}</div>
+        <h2>${t("tutor_title")}</h2>
+        <ol><li>${t("tutor_1")}</li><li>${t("tutor_2")}</li><li>${t("tutor_3")}</li></ol>
+        <button class="btn btn-primary" id="btn-tutor-ok">${iconSVG("check", 24)}<span>${t("tutor_ok")}</span></button>
+      </div>
+    </div>`);
+    document.getElementById("btn-tutor-ok").onclick = () => {
+      const p = document.getElementById("tutorial-screen");
+      if (p) p.remove();
+    };
+  }
+  function showToast(text, ms = 1500) {
+    clearTimeout(toastTimer);
+    el.toast.textContent = text;
+    el.toast.classList.add("is-on");
+    toastTimer = setTimeout(() => el.toast.classList.remove("is-on"), ms);
+  }
+  function openShare() {
+    if (shareOpen) return;
+    shareOpen = true;
+    play("open", false, 0.7);
+    const mobile = isMobile();
+    const plats = GAME_CONFIG.share.platforms;
+    el["overlay-root"].insertAdjacentHTML("beforeend", `
+    <div class="share-backdrop" id="share-backdrop"></div>
+    <div class="share-sheet glass-panel" id="share-sheet">
+      <button class="share-close" id="share-close">${iconSVG("close", 26)}</button>
+      <div class="share-handle"></div>
+      <h2>${t("share_title")}</h2>
+      <div class="share-sub">${t("share_sub")}</div>
+      <label class="share-field">
+        <span>${t("share_nickname")}</span>
+        <input id="share-nick" type="text" maxlength="20" placeholder="${t("share_placeholder")}" value="${escapeAttr(shareNickname)}" />
+      </label>
+      <div class="share-preview" id="share-preview">${buildPayload(shareNickname).text}</div>
+      ${mobile ? `<button class="btn btn-primary share-native" id="btn-native">${iconSVG("share", 26)}<span>${t("share_mobile")}</span></button>` : ""}
+      <div class="share-grid">
+        ${plats.map((p, i) => `<button class="share-plat ${p.type === "card" ? "is-card" : ""}" data-id="${p.id}" data-type="${p.type}" style="--i:${i}">
+            <span class="plat-icon">${iconSVG(p.type === "card" ? "link" : "share", 26)}</span>
+            <span class="plat-name">${p.label}</span>
+          </button>`).join("")}
+      </div>
+      <div class="share-note">${t("share_note")}</div>
+      <button class="link-btn share-copy" id="btn-copy">${iconSVG("link", 22)} ${t("share_copy")}</button>
+    </div>`);
+    const sheet = document.getElementById("share-sheet");
+    requestAnimationFrame(() => sheet.classList.add("is-open"));
+    const close = () => {
+      sheet.classList.remove("is-open");
+      shareOpen = false;
+      setTimeout(() => {
+        const s = document.getElementById("share-sheet");
+        if (s) s.remove();
+        const b = document.getElementById("share-backdrop");
+        if (b) b.remove();
+      }, 320);
+    };
+    document.getElementById("share-close").onclick = close;
+    document.getElementById("share-backdrop").onclick = close;
+    const nick = document.getElementById("share-nick");
+    nick.oninput = () => {
+      shareNickname = nick.value;
+      document.getElementById("share-preview").textContent = buildPayload(shareNickname).text;
+    };
+    const native = document.getElementById("btn-native");
+    if (native) native.onclick = async () => {
+      const payload = buildPayload(shareNickname);
+      const ok = await webShare(payload);
+      if (ok) {
+        trackShare("native", shareNickname, "web_share");
+        showToast(t("share_copied"));
+      } else showToast(t("share_copy"));
+    };
+    document.querySelectorAll(".share-plat").forEach((b) => {
+      b.onclick = async () => {
+        const id = b.dataset.id, type = b.dataset.type;
+        const payload = buildPayload(shareNickname);
+        if (type === "card") {
+          showToast(t("share_card"));
+          const dataUrl = await renderShareCard(shareNickname, el.stage);
+          downloadCard(dataUrl, `blush-nail-atelier-${id}.png`);
+          await copyLink(payload.url);
+          trackShare(id, shareNickname, "card");
+          showToast(t("share_card_hint"), 2200);
+        } else {
+          if (id === "discord") await copyLink(payload.url);
+          const ok = openWebShare(id, payload);
+          if (!ok) await copyLink(payload.url);
+          trackShare(id, shareNickname, "web");
+          showToast(id === "discord" ? t("share_copied") : t("share_open"));
+        }
+      };
+    });
+    document.getElementById("btn-copy").onclick = async () => {
+      await copyLink();
+      trackShare("copy_link", shareNickname, "copy");
+      showToast(t("share_copied"));
+    };
+  }
+  function escapeAttr(s) {
+    return String(s || "").replace(/["&<>]/g, (c) => ({ '"': "&quot;", "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  }
+  function bindState() {
+    on("phase", (p) => {
+      if (p === PHASE.PLAY) renderPlay();
+      else if (p === PHASE.REVEAL) {
+      } else if (p === PHASE.COMPLETE) showComplete();
+    });
+    on("level", () => {
+    });
+    on("step", () => {
+      if (state.phase === PHASE.PLAY) {
+        renderPlay();
+      }
+    });
+    on("progress", (p) => {
+      const vial = document.getElementById("progress-vial");
+      if (vial) vial.outerHTML = progressVial(p, state.step !== STEP.DECOR);
+      const pct = document.getElementById("bar-pct");
+      if (pct) {
+        if (state.step === STEP.DECOR) pct.textContent = `${state.jewels.length} / ${state.level.decorCount}`;
+        else pct.textContent = `${Math.round(p * 100)}%`;
+      }
+      if (state.step === STEP.DECOR) {
+        const cb = document.getElementById("btn-confirm");
+        if (cb) {
+          const can = canConfirm();
+          cb.disabled = !can;
+          cb.classList.toggle("is-ready", can);
+        }
+        renderHint();
+      }
+    });
+    on("coverage", (c) => {
+      const pct = document.getElementById("bar-pct");
+      if (pct) pct.textContent = `${Math.round(c * 100)}%`;
+    });
+    on("jewel", () => {
+      if (state.phase === PHASE.PLAY) renderStage();
+    });
+    on("reveal", showReveal);
+    on("guide_action", onGuideAction);
+    on("stars_doubled", () => {
+      emit2("sparkle", 640, 240, 28);
+    });
+  }
+  function bindGlobalKeys() {
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.phase === PHASE.PLAY && !state.paused) showPause();
+      if (e.key === "Enter" && state.phase === PHASE.REVEAL) advanceLevel();
+    });
+    window.addEventListener("bna:pause-request", () => {
+      if (state.phase === PHASE.PLAY && !state.paused) showPause();
+    });
+  }
+  var ui_default = { initUI, finishLoading, showMenu, showDomainLock, updateDomainCountdown, openShare, showToast };
+
+  // src/main.js
+  var ROOT = document.getElementById("app-root");
+  function waitHostedSDK(ms = 1400) {
+    if (location.protocol !== "https:" || window.__pipySdkOffline) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const timer = setInterval(() => {
+        if (window.PipyGames || Date.now() - start >= ms) {
+          clearInterval(timer);
+          resolve(!!window.PipyGames);
+        }
+      }, 60);
+    });
+  }
+  function preloadAssets() {
+    const imgs = [
+      "assets/images/bg-salon.png",
+      "assets/images/bg-menu.png",
+      "assets/images/bg-reveal.png",
+      "assets/images/og-cover.png",
+      "assets/images/logo.png"
+    ];
+    const jobs = imgs.map((src) => new Promise((resolve) => {
+      const im = new Image();
+      im.onload = im.onerror = () => resolve();
+      im.src = src;
+    }));
+    return Promise.all(jobs);
+  }
+  async function boot() {
+    init2();
+    init3();
+    initUI(ROOT);
+    window.__BNA = { state: state_exports, sdk: sdk_exports, ui: ui_exports, input: input_exports, audio: audio_exports, share: share_exports, config: GAME_CONFIG };
+    await waitHostedSDK();
+    init();
+    track("load", { game: GAME_CONFIG.meta.id, version: GAME_CONFIG.meta.version, lang: GAME_CONFIG.lang });
+    trackCustom("game_load", { sets: 50, lang: GAME_CONFIG.lang });
+    await Promise.race([preloadAssets(), new Promise((r) => setTimeout(r, 2200))]);
+    const locked2 = guardDomain({
+      onLock: (ms) => showDomainLock(ms),
+      onTick: (ms) => updateDomainCountdown(ms),
+      onRedirect: (url) => trackCustom("domain_redirect", { to: url })
+    });
+    if (locked2) {
+      return;
+    }
+    setTimeout(() => finishLoading(), 620);
+    window.addEventListener("pointerdown", () => unlock(), { once: true });
+    window.addEventListener("keydown", () => unlock(), { once: true });
+  }
+  boot().catch((err) => {
+    console.error("[BNA] boot failed", err);
+    try {
+      finishLoading();
+    } catch (e) {
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

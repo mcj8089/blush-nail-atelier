@@ -1,0 +1,212 @@
+/**
+ * BLUSH NAIL ATELIER · 中英文案（单一语言渲染）
+ * ------------------------------------------------------------------
+ * 通过 config/game.config.js 的 lang 切换：'en'（默认） | 'zh'。
+ * 游戏内不提供语言切换按钮；同一页面只渲染一种语言，禁止中英混排。
+ * 平台专名（Facebook / X / TikTok…）与品牌域名属专有名词，不属于文案混排。
+ */
+export const LOCALES = {
+  en: {
+    lang_name: "English",
+    game_title: "BLUSH NAIL ATELIER",
+    game_title_short: "Blush Nail Atelier",
+    game_sub: "Shape · Polish · Adorn",
+    loading_brand: "PIPYGAMES.COM",
+    loading_text: "PREPARING THE ATELIER",
+    loading_tip_1: "Hold the mother-of-pearl file to shape each nail.",
+    loading_tip_2: "Sweep the brush across the nail for an even coat.",
+    loading_tip_3: "Drag jewels onto the nail, then press the golden seal.",
+    loading_tip_4: "Fifty signature sets are waiting in the atelier.",
+
+    domain_lock_title: "Unauthorized Domain",
+    domain_lock_msg: "This game runs only on pipygames.com. Redirecting in",
+    domain_lock_secs: "s",
+
+    menu_play: "ENTER THE ATELIER",
+    menu_continue: "CONTINUE",
+    menu_howto: "How to play",
+    menu_share: "INVITE FRIENDS",
+    menu_chapter: "CHAPTER",
+    menu_set: "SET",
+    menu_best: "BEST",
+
+    hud_quit: "LEAVE",
+    hud_level: "SET",
+    hud_of: "/",
+    hud_step: "STEP",
+    hud_progress: "PROGRESS",
+    hud_shape: "SHAPE",
+    hud_polish: "LACQUER",
+    hud_decor: "JEWELS",
+
+    step_file: "SHAPE",
+    step_polish: "POLISH",
+    step_decor: "ADORN",
+    step_file_hint: "TAP AND HOLD",
+    step_file_sub: "Hold the file until the crystal vial is full",
+    step_polish_hint: "SWEEP TO POLISH",
+    step_polish_sub: "Choose a lacquer, then paint the whole nail",
+    step_decor_hint: "PLACE THE JEWELS",
+    step_decor_sub: "Choose a tray, drag each jewel onto the nail",
+    step_confirm: "CONFIRM",
+    step_done: "LOVELY!",
+
+    palette_title: "LACQUERS",
+    decor_title: "JEWEL TRAYS",
+    tray_locked: "LOCKED",
+
+    guide_skip: "SKIP GUIDE",
+    guide_hold: "Press and hold here",
+    guide_drag: "Sweep back and forth",
+    guide_place: "Drag the jewel onto the nail",
+    guide_button: "GUIDE",
+    guide_done: "NICE!",
+
+    reveal_awesome: "Awesome!",
+    reveal_great: "Lovely!",
+    reveal_good: "Pretty!",
+    reveal_tap: "TAP TO CONTINUE",
+    reveal_stars: "STARS",
+    reveal_flawless: "FLAWLESS SET",
+    reveal_double: "DOUBLE STARS",
+    reveal_doubled: "STARS DOUBLED",
+    reveal_next: "NEXT SET",
+
+    share_title: "INVITE A FRIEND",
+    share_sub: "Share your signature set",
+    share_nickname: "YOUR NICKNAME",
+    share_placeholder: "Enter a nickname",
+    share_invite: "invites you to play Blush Nail Atelier",
+    share_copy: "COPY LINK",
+    share_copied: "LINK COPIED",
+    share_card: "SAVE SHARE CARD",
+    share_card_hint: "Card saved — add it to your post",
+    share_close: "CLOSE",
+    share_mobile: "SHARE",
+    share_saved: "CARD SAVED",
+    share_note: "YouTube, TikTok and Instagram use a share card and a copied link.",
+    share_open: "OPEN",
+
+    pause_title: "PAUSED",
+    pause_resume: "RESUME",
+    pause_restart: "RESTART SET",
+    pause_menu: "MAIN MENU",
+
+    complete_title: "ATELIER COMPLETE",
+    complete_msg: "All 50 signature sets are yours.",
+    complete_replay: "PLAY AGAIN",
+    complete_share: "SHARE YOUR WORK",
+
+    tutor_title: "HOW TO PLAY",
+    tutor_1: "Press and hold the file to shape the nail until the vial fills.",
+    tutor_2: "Pick a lacquer and sweep the brush to coat the whole nail.",
+    tutor_3: "Choose a jewel tray, drag each piece onto the nail, then confirm.",
+    tutor_ok: "GOT IT",
+
+    set_label: "Set",
+    chapter_label: "Chapter"
+  },
+
+  zh: {
+    lang_name: "中文",
+    game_title: "绯色美甲工坊",
+    game_title_short: "绯色美甲工坊",
+    game_sub: "打磨 · 上色 · 镶饰",
+    loading_brand: "PIPYGAMES.COM",
+    loading_text: "正在布置工坊",
+    loading_tip_1: "按住贝母锉刀，为指甲修出完美弧度。",
+    loading_tip_2: "用刷子来回轻扫，让甲油均匀覆盖。",
+    loading_tip_3: "把珠宝拖到指甲上，再按下金色印章。",
+    loading_tip_4: "工坊里还有五十套高定美甲等你完成。",
+
+    domain_lock_title: "未授权域名",
+    domain_lock_msg: "本游戏仅在 pipygames.com 运行，即将跳转，倒计时",
+    domain_lock_secs: "秒",
+
+    menu_play: "进入工坊",
+    menu_continue: "继续游戏",
+    menu_howto: "玩法说明",
+    menu_share: "邀请好友",
+    menu_chapter: "章节",
+    menu_set: "套",
+    menu_best: "最佳",
+
+    hud_quit: "离开",
+    hud_level: "第",
+    hud_of: "/",
+    hud_step: "步骤",
+    hud_progress: "进度",
+    hud_shape: "甲型",
+    hud_polish: "甲油",
+    hud_decor: "饰品",
+
+    step_file: "修形",
+    step_polish: "上色",
+    step_decor: "镶饰",
+    step_file_hint: "按住不动",
+    step_file_sub: "按住锉刀，直到水晶瓶被填满",
+    step_polish_hint: "轻扫上色",
+    step_polish_sub: "选一瓶甲油，涂满整片指甲",
+    step_decor_hint: "放上珠宝",
+    step_decor_sub: "挑一个托盘，把珠宝逐枚拖到指甲上",
+    step_confirm: "确认",
+    step_done: "真漂亮！",
+
+    palette_title: "甲油",
+    decor_title: "珠宝托盘",
+    tray_locked: "未解锁",
+
+    guide_skip: "跳过引导",
+    guide_hold: "在这里按住不放",
+    guide_drag: "来回轻扫",
+    guide_place: "把珠宝拖到指甲上",
+    guide_button: "引导",
+    guide_done: "做得好！",
+
+    reveal_awesome: "太棒了！",
+    reveal_great: "真好看！",
+    reveal_good: "很漂亮！",
+    reveal_tap: "点击继续",
+    reveal_stars: "星级",
+    reveal_flawless: "完美套装",
+    reveal_double: "星级翻倍",
+    reveal_doubled: "已翻倍",
+    reveal_next: "下一套",
+
+    share_title: "邀请好友",
+    share_sub: "分享你的高定美甲",
+    share_nickname: "你的昵称",
+    share_placeholder: "输入昵称",
+    share_invite: "邀请你来玩绯色美甲工坊",
+    share_copy: "复制链接",
+    share_copied: "链接已复制",
+    share_card: "保存分享卡片",
+    share_card_hint: "卡片已保存，发布时添加即可",
+    share_close: "关闭",
+    share_mobile: "分享",
+    share_saved: "卡片已保存",
+    share_note: "YouTube、TikTok 与 Instagram 使用分享卡片加复制链接。",
+    share_open: "打开",
+
+    pause_title: "已暂停",
+    pause_resume: "继续",
+    pause_restart: "重做本套",
+    pause_menu: "返回首页",
+
+    complete_title: "工坊圆满",
+    complete_msg: "五十套高定美甲全部完成。",
+    complete_replay: "再玩一次",
+    complete_share: "分享作品",
+
+    tutor_title: "玩法说明",
+    tutor_1: "按住锉刀修形，直到水晶瓶填满。",
+    tutor_2: "选一瓶甲油，用刷子涂满整片指甲。",
+    tutor_3: "挑选珠宝托盘，逐枚拖到指甲上，然后确认。",
+    tutor_ok: "明白了",
+
+    set_label: "第",
+    chapter_label: "章节"
+  }
+};
+
+export default LOCALES;
